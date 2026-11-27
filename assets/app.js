@@ -1,10 +1,11 @@
-// One project at a time. Every demo is a DOM recording (rrweb) of its live run
+// The projects page: four case studies, one after another. Every demo is a DOM recording (rrweb) of its live run
 // (scripts/record-demo.mjs). The page plays it like a video with chapters:
 //   "Automatisch abspielen" – everything, then from the start again
 //   a feature (scene)       – that feature in a loop
 //   a step                  – that step in a loop
 // A click on the screen (or Space) pauses. ←/→ loop the previous/next step.
-// Routes: #project, #project/scene, #project/scene/step.
+// A demo loads when it comes near the screen and only plays while it is on screen.
+// Routes: #project, #project/scene, #project/scene/step, #project/ergebnisse.
 (() => {
   const LOOP_REST_MS = 1400; // the end state stays this long before a loop starts again
   const siteBase = new URL(".", location.href).href;
@@ -16,11 +17,12 @@
   };
   /** German source text → current language (assets/i18n.js). */
   const t = (de) => (window.I18N ? window.I18N.t(de) : de);
-  // On the start page the demo below plays without touching the URL; once a project is chosen
-  // (card, link, or a click/key in the project) the URL follows what plays.
+  // Scrolling through the page leaves the URL alone; once a project is chosen (link, or a click or
+  // key in a project) the URL follows what plays.
   let chosen = false;
+  let active = null; // the project on screen or last chosen: keys, title and URL follow it
   const setRoute = (value) => {
-    if (!chosen) return;
+    if (!chosen || active?.id !== value.split("/")[0]) return; // demos starting nearby stay quiet
     const next = `#${value}`;
     if (location.hash !== next) history.replaceState(null, "", next);
   };
@@ -304,9 +306,10 @@
         }
       }
       autoButton.setAttribute("aria-pressed", String(state.kind === "all"));
-      pausedBadge.hidden = !state.paused;
-      screen.classList.toggle("is-paused", state.paused);
-      article.classList.toggle("is-paused", state.paused);
+      const userPaused = state.paused && !state.pausedByPage; // not when the demo just left the screen
+      pausedBadge.hidden = !userPaused;
+      screen.classList.toggle("is-paused", userPaused);
+      article.classList.toggle("is-paused", userPaused);
       screen.setAttribute("aria-label", t(state.paused ? "Fortsetzen" : "Pausieren"));
     }
 
@@ -341,6 +344,7 @@
       id,
       title,
       article,
+      showcase,
       togglePause,
       relabel() {
         labels();
@@ -357,10 +361,10 @@
           if (state.paused) togglePause();
         }
       },
-      async activate(route = {}) {
-        article.hidden = false;
+      /** Start once (everything), or play what a route asks for. */
+      async begin(route = {}) {
+        if (state.range && !route.scene) return;
         await load();
-        if (article.hidden) return; // switched away while loading
         if (route.scene && route.step && marks("step").some((m) => m.scene === route.scene && m.step === route.step)) {
           playStep(route.scene, route.step);
         } else if (route.scene && marks("scene").some((m) => m.scene === route.scene)) {
@@ -369,21 +373,13 @@
           start("all", allRange(), 0);
         }
       },
-      deactivate() {
-        stopTimers();
-        state.replayer?.pause();
-        state.pausedByPage = false;
-        article.hidden = true;
-        if (document.fullscreenElement === showcase) document.exitFullscreen();
-      },
     };
   }
 
   // ── Page ──────────────────────────────────────────────────────────────
   const projects = new Map();
   for (const article of document.querySelectorAll(".project")) projects.set(article.id, createProject(article));
-  const cards = Array.from(document.querySelectorAll(".cards [data-project]"));
-  let active = null;
+  const ofShowcase = (el) => projects.get(el.closest(".project").id);
 
   const parse = (hash) => {
     const [id, scene, step] = hash.replace(/^#/, "").split("/");
@@ -391,50 +387,50 @@
     return { id: projects.has(id) ? id : null, scene: Number(scene) || 0, step: Number(step) || 0 };
   };
 
-  function select(id, route = {}, choose = true) {
-    const project = projects.get(id);
-    if (active && active !== project) active.deactivate();
-    cards.forEach((card) => card.setAttribute("aria-current", String(card.dataset.project === id)));
-    chosen ||= choose;
-    if (chosen) document.title = `${t(project.title)} · Haoran Yang`;
-    if (active !== project || route.scene) {
-      active = project;
-      project.activate(route).then(updateVisibility);
-    }
+  const retitle = () => {
+    if (active && chosen) document.title = `${t(active.title)} · Haoran Yang`;
+  };
+  function select(id, route = {}) {
+    active = projects.get(id);
+    chosen = true;
+    retitle();
+    active.begin(route).then(updateVisibility);
   }
   /** Bring the chosen project (its demo for a feature, or its results) below the sticky header. */
   function reveal(project, route = {}) {
     const article = project.article;
-    const target = (route.results && article.querySelector(".results")) || (route.scene && article.querySelector(".showcase")) || article;
+    const target = (route.results && article.querySelector(".results")) || (route.scene && project.showcase) || article;
     requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
 
-  // The demo only plays while it is on screen: not under the start page, not while reading the
-  // results, not in a background tab.
+  // A demo loads when it comes near and plays only while a quarter of it is on screen (and the
+  // tab is visible), so only the one being looked at runs.
   const onScreen = new Set();
   function updateVisibility() {
-    const showcase = active?.article.querySelector(".showcase");
-    active?.visibility(document.hidden || !onScreen.has(showcase));
+    for (const project of projects.values()) project.visibility(document.hidden || !onScreen.has(project.showcase));
   }
-  const observer = new IntersectionObserver(
+  const near = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && ofShowcase(e.target).begin().then(updateVisibility)),
+    { rootMargin: "600px 0px" },
+  );
+  const seen = new IntersectionObserver(
     (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) onScreen.add(entry.target);
-        else onScreen.delete(entry.target);
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          onScreen.add(e.target);
+          active = ofShowcase(e.target);
+          retitle();
+        } else onScreen.delete(e.target);
       }
       updateVisibility();
     },
     { threshold: 0.25 },
   );
-  document.querySelectorAll(".showcase").forEach((showcase) => observer.observe(showcase));
+  for (const project of projects.values()) {
+    near.observe(project.showcase);
+    seen.observe(project.showcase);
+  }
 
-  cards.forEach((card) =>
-    card.addEventListener("click", () => {
-      select(card.dataset.project);
-      setRoute(card.dataset.project);
-      reveal(active);
-    }),
-  );
   window.addEventListener("hashchange", () => {
     const route = parse(location.hash);
     if (!route.id) return;
@@ -442,17 +438,23 @@
     reveal(active, route);
   });
   document.addEventListener("visibilitychange", updateVisibility);
-  const choose = () => {
-    if (chosen || !active) return;
+  const choose = (project) => {
+    if (!project) return;
+    active = project;
     chosen = true;
-    document.title = `${t(active.title)} · Haoran Yang`;
+    retitle();
   };
-  document.addEventListener("click", (event) => event.target.closest?.(".project") && choose(), true);
+  document.addEventListener("click", (event) => {
+    const article = event.target.closest?.(".project");
+    if (article) choose(projects.get(article.id));
+  }, true);
   document.addEventListener("keydown", (event) => {
     if (!active || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target;
     if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return;
-    if (["ArrowRight", "ArrowLeft"].includes(event.key) || event.code === "Space") choose();
+    if (target.closest?.(".menu")) return; // the projects menu has its own keys
+    if (!onScreen.has(active.showcase)) return; // Space scrolls the page while no demo is in view
+    if (["ArrowRight", "ArrowLeft"].includes(event.key) || event.code === "Space") choose(active);
     if (event.key === "ArrowRight") {
       event.preventDefault();
       active.next();
@@ -468,11 +470,13 @@
 
   window.I18N?.onChange(() => {
     for (const project of projects.values()) project.relabel();
-    if (active && chosen) document.title = `${t(active.title)} · Haoran Yang`;
+    retitle();
   });
 
   const initial = parse(location.hash);
-  select(initial.id || "meeting-kms", initial, Boolean(initial.id));
-  if (initial.id) reveal(active, initial);
+  if (initial.id) {
+    select(initial.id, initial);
+    reveal(active, initial);
+  }
   window.I18N?.start();
 })();

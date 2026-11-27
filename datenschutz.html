@@ -11,13 +11,25 @@
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <link rel="stylesheet" href="assets/styles.css" />
+  <script src="assets/site.js"></script>
 </head>
 <body>
   <header class="top">
     <a class="name" href="./">Haoran Yang</a>
     <nav class="nav" aria-label="Seite">
-      <a href="./#projekte">Projekte</a>
-      <a href="./#profil">Profil</a>
+      <a href="./">Start</a>
+      <div class="menu">
+        <a class="menu-link" href="projects.html">Projekte</a><button type="button" class="menu-toggle" aria-expanded="false" aria-controls="projects-menu" aria-label="Projektmenü"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6.5 8 10.5 12 6.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mega" id="projects-menu" hidden>
+          <ul>
+            <li><a href="projects.html#meeting-kms"><img src="assets/shots/meeting-kms-sm.webp" alt="" width="320" height="200" decoding="async" /><span><b>Meeting KMS</b><span>Agentisches Wissensmanagement für Remote-Meetings</span></span></a></li>
+            <li><a href="projects.html#customer-agent"><img src="assets/shots/customer-agent-sm.webp" alt="" width="320" height="200" decoding="async" /><span><b>Kundenservice-Agent</b><span>KI-Kundenservice mit Quellen, Grenzen und Übergabe an Menschen</span></span></a></li>
+            <li><a href="projects.html#kgmistral"><img src="assets/shots/kgmistral-sm.webp" alt="" width="320" height="200" decoding="async" /><span><b>KGMistral</b><span>GraphRAG mit Multi-Hop-SPARQL: Fakten aus dem Wissensgraphen statt Halluzination</span></span></a></li>
+            <li><a href="projects.html#data-storytelling"><img src="assets/shots/hotelpulse-sm.webp" alt="" width="320" height="200" decoding="async" /><span><b>Data Storytelling × HotelPulse</b><span>Vom Experiment zur Datenplattform mit faktengeprüften KI-Erklärungen</span></span></a></li>
+          </ul>
+          <a class="mega-all" href="projects.html">Alle Projekte ansehen →</a>
+        </div>
+      </div>
       <a href="https://github.com/haoran-yang-henry" target="_blank" rel="noopener">GitHub</a>
       <span class="lang" role="group" aria-label="Sprache">
         <button type="button" data-lang="de" aria-pressed="true">DE</button>

@@ -16,11 +16,18 @@
     "© 2026 Haoran Yang · Demo-Daten fiktiv oder simuliert": "© 2026 Haoran Yang · demo data fictional or simulated",
 
     // ── home ──
-    Profil: "Profile",
+    Start: "Home",
+    Projektmenü: "Projects menu",
+    "Alle Projekte ansehen →": "Explore all projects →",
+    "Projekt ansehen →": "View project →",
+    "Ausgewählte Projekte": "Selected Projects",
+    "Mein Ansatz im AI Engineering": "My Approach to AI Engineering",
+    "Von technischer Machbarkeit zu messbarem Geschäftswert.": "From technical feasibility to measurable business value.",
+    "Projekte · Haoran Yang": "Projects · Haoran Yang",
+    "Vier Projekte, jeweils mit Live-Demo": "Four projects, each with a live demo",
     "Projekte ansehen": "View projects",
     "Projekte / 01—04": "Projects / 01—04",
     "Engineering-Philosophie / 01—03": "Engineering Philosophy / 01—03",
-    "Wie ich KI-Systeme baue": "How I build AI systems",
     Kontext: "Context",
     "Lassen sich das nötige Wissen und die nötigen Aktionen im KI-System abbilden?":
       "Can the required knowledge and actions be represented within the AI system?",
