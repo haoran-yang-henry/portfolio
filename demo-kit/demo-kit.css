@@ -1,0 +1,226 @@
+/* Overlay of the portfolio demos (cursor, spotlight, captions, cards, controls). */
+
+/* Same font and no layout scrollbars in every demo, on every OS: recordings made on one machine
+   replay with identical layout (and spotlight positions) everywhere. */
+@font-face {
+  font-family: "DemoInter";
+  src: url("../vendor/fonts/inter/inter-latin-wght-normal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: block;
+}
+html.dk-font, html.dk-font *:not(code):not(pre):not(kbd):not(samp) { font-family: "DemoInter", ui-sans-serif, system-ui, sans-serif !important; }
+html.dk-font, html.dk-font * { scrollbar-width: none; }
+html.dk-font::-webkit-scrollbar, html.dk-font *::-webkit-scrollbar { width: 0; height: 0; }
+.dk-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483000;
+  pointer-events: none;
+  font: 14px/1.45 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: #0f172a;
+}
+.dk-overlay [hidden] { display: none !important; }
+.dk-overlay.dk-recording .dk-caption,
+.dk-overlay.dk-recording .dk-controls,
+.dk-overlay.dk-recording .dk-toc,
+.dk-overlay.dk-recording .dk-label { display: none !important; }
+.dk-overlay.dk-jumping .dk-cursor,
+.dk-overlay.dk-jumping .dk-spot,
+.dk-overlay.dk-jumping .dk-caption { visibility: hidden; }
+
+.dk-label {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  background: #f59e0b;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 999px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+}
+
+.dk-caption {
+  position: absolute;
+  max-width: 520px;
+  background: rgba(15, 23, 42, 0.92);
+  color: #fff;
+  border-radius: 12px;
+  padding: 12px 18px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.3);
+  animation: dk-fade 0.3s ease-out;
+}
+.dk-caption-top-center { top: 12px; left: 50%; transform: translateX(-50%); }
+.dk-caption-top-left { top: 12px; left: 16px; }
+.dk-caption-top-sidebar { top: 12px; left: 272px; max-width: 560px; }
+.dk-caption-bottom-left { bottom: 64px; left: 16px; max-width: 210px; }
+.dk-caption-scene { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #fcd34d; }
+.dk-caption-title { font-size: 15px; font-weight: 600; margin-top: 2px; }
+.dk-caption-text { font-size: 13px; color: #cbd5e1; margin-top: 4px; }
+.dk-caption-hint { font-size: 12px; color: #fcd34d; margin-top: 6px; }
+
+.dk-spot {
+  position: absolute;
+  border: 3px solid #f59e0b;
+  border-radius: 12px;
+  /* ring + lightly dimmed surroundings: the target stands out even when the replay is scaled down */
+  box-shadow: 0 0 0 5px rgba(245, 158, 11, 0.24), 0 0 0 200vmax rgba(15, 23, 42, 0.14);
+  opacity: 0;
+  transition: left 0.3s, top 0.3s, width 0.3s, height 0.3s, opacity 0.25s;
+}
+.dk-spot.dk-on { opacity: 1; }
+
+.dk-cursor {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  opacity: 0;
+  transition: left 0.7s ease-in-out, top 0.7s ease-in-out, opacity 0.3s;
+}
+.dk-cursor.dk-visible { opacity: 1; }
+.dk-cursor svg { display: block; filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35)); transform-origin: 0 0; }
+.dk-cursor.dk-press svg { animation: dk-press 0.32s ease-out; }
+.dk-ripple {
+  position: absolute;
+  left: -22px;
+  top: -22px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(245, 158, 11, 0.45);
+  animation: dk-ping 0.9s ease-out forwards;
+}
+.dk-ripple-ring {
+  position: absolute;
+  inset: -4px;
+  border: 3px solid #f59e0b;
+  border-radius: 50%;
+  animation: dk-ring 0.9s ease-out forwards;
+}
+
+/* Fast-forward to a step */
+.dk-veil {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(248, 250, 252, 0.92);
+  pointer-events: auto;
+}
+.dk-veil-box { display: flex; align-items: center; gap: 12px; font-size: 18px; font-weight: 600; color: #334155; }
+.dk-spinner {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 3px solid #cbd5e1;
+  border-top-color: #f59e0b;
+  animation: dk-spin 0.8s linear infinite;
+}
+
+.dk-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(2, 6, 23, 0.7);
+  pointer-events: auto;
+  animation: dk-fade 0.4s ease-out;
+}
+.dk-card-box {
+  width: min(640px, calc(100vw - 32px));
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+}
+.dk-card-kicker { font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: #d97706; }
+.dk-card-title { font-size: 24px; margin: 4px 0 0; line-height: 1.2; }
+.dk-card-subtitle { color: #64748b; margin: 4px 0 0; }
+.dk-card-list { margin: 20px 0 0; padding-left: 18px; }
+.dk-card-list li { margin-bottom: 6px; }
+.dk-card-note { margin: 18px 0 0; font-size: 12px; color: #64748b; }
+.dk-card-link { margin: 14px 0 0; font-size: 13px; color: #64748b; }
+.dk-card-button {
+  margin-top: 20px;
+  font: inherit;
+  font-weight: 600;
+  color: #fff;
+  background: #0f172a;
+  border: 0;
+  border-radius: 8px;
+  padding: 8px 16px;
+  cursor: pointer;
+}
+
+/* Controls (standalone) */
+.dk-controls {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 6px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  color: #fff;
+  font-size: 12px;
+  pointer-events: auto;
+}
+.dk-controls button {
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 999px;
+  padding: 4px 9px;
+  min-width: 28px;
+  cursor: pointer;
+}
+.dk-controls button:hover { background: rgba(255, 255, 255, 0.14); }
+.dk-controls button.dk-on { background: rgba(245, 158, 11, 0.9); }
+.dk-controls button.dk-pulse { background: #f59e0b; animation: dk-glow 1.2s ease-in-out infinite; }
+.dk-scene-info { opacity: 0.7; padding: 0 8px; white-space: nowrap; }
+
+.dk-toc {
+  position: absolute;
+  right: 12px;
+  bottom: 56px;
+  width: 280px;
+  max-height: 70vh;
+  overflow: auto;
+  padding: 10px;
+  border-radius: 14px;
+  background: rgba(15, 23, 42, 0.94);
+  color: #e2e8f0;
+  pointer-events: auto;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.35);
+}
+.dk-toc-group + .dk-toc-group { margin-top: 8px; }
+.dk-toc-scene { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #fcd34d; padding: 4px 8px; }
+.dk-toc button {
+  display: block;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  font-size: 13px;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  padding: 5px 8px;
+  cursor: pointer;
+}
+.dk-toc button:hover { background: rgba(255, 255, 255, 0.1); }
+.dk-toc button.dk-current { background: rgba(245, 158, 11, 0.85); color: #fff; }
+
+@keyframes dk-ping { from { transform: scale(0.3); opacity: 1; } to { transform: scale(1.9); opacity: 0; } }
+@keyframes dk-ring { from { transform: scale(0.5); opacity: 1; } to { transform: scale(1.6); opacity: 0; } }
+@keyframes dk-press { 0% { transform: scale(1); } 40% { transform: scale(0.8); } 100% { transform: scale(1); } }
+@keyframes dk-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes dk-spin { to { transform: rotate(360deg); } }
+@keyframes dk-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.6); } 50% { box-shadow: 0 0 0 6px rgba(245, 158, 11, 0); } }

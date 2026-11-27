@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- Replays rebuild recorded pages, styles inline: hence 'unsafe-inline' for styles only -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta name="robots" content="noindex" />
+  <title>Haoran Yang · Projekte</title>
+  <meta name="description" content="Haoran Yang · KI-Projekte mit Live-Demos: Meeting KMS, Kundenservice-Agent, KGMistral, Data Storytelling × HotelPulse" />
+  <link rel="preload" href="vendor/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <!-- Link preview (LinkedIn, Slack, mail): absolute URLs of the GitHub Pages site -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://haoran-yang-henry.github.io/" />
+  <meta property="og:title" content="Haoran Yang · Projekte" />
+  <meta property="og:description" content="KI-Projekte mit Live-Demos: Meeting KMS, Kundenservice-Agent, KGMistral, Data Storytelling × HotelPulse" />
+  <meta property="og:image" content="https://haoran-yang-henry.github.io/assets/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Haoran Yang · KI-Projekte mit Live-Demos" />
+  <meta property="og:locale" content="de_DE" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="top">
+    <a class="name" href="#projekte">Haoran Yang</a>
+    <nav class="nav" aria-label="Seite">
+      <a href="#projekte">Projekte</a>
+      <a class="gh" href="https://github.com/haoran-yang-henry" target="_blank" rel="noopener">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
+        GitHub
+      </a>
+      <span class="lang" role="group" aria-label="Sprache">
+        <button type="button" data-lang="de" aria-pressed="true">DE</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </span>
+    </nav>
+  </header>
+
+  <main>
+    <section class="projects" id="projekte" aria-labelledby="projekte-title">
+      <h2 class="section-title" id="projekte-title">Projekte</h2>
+      <div class="cards">
+        <button type="button" class="card" data-project="meeting-kms">
+          <span class="card-kicker">Industriepartner × KIT h-lab</span>
+          <span class="card-title">Meeting KMS</span>
+          <span class="card-tags"><span>Design Science Research</span><span>Full Stack System</span><span>Agentic Knowledge Management</span></span>
+        </button>
+        <button type="button" class="card" data-project="customer-agent">
+          <span class="card-kicker">Eigenprojekt</span>
+          <span class="card-title">Kundenservice-Agent</span>
+          <span class="card-tags"><span>LangChain</span><span>LangGraph</span><span>Langfuse</span></span>
+        </button>
+        <button type="button" class="card" data-project="kgmistral">
+          <span class="card-kicker">FIZ Karlsruhe</span>
+          <span class="card-title">KGMistral</span>
+          <span class="card-tags"><span>Knowledge Graph</span><span>SPARQL</span><span>Mistral-7B</span></span>
+        </button>
+        <button type="button" class="card" data-project="data-storytelling">
+          <span class="card-kicker">KIT h-lab</span>
+          <span class="card-title">Data Storytelling × HotelPulse</span>
+          <span class="card-tags"><span>Tableau</span><span>Airflow</span><span>FastAPI</span></span>
+        </button>
+      </div>
+    </section>
+    <!-- ── Meeting KMS ─────────────────────────────────────────────── -->
+    <article class="project" id="meeting-kms" data-replay="demos/meeting-kms/replay.json" hidden>
+      <div class="head">
+        <p class="kicker">Masterarbeit · Industriepartner × KIT h-lab · 2025–2026</p>
+        <h1>Meeting KMS</h1>
+        <p class="pitch">Agentisches Wissensmanagement für Remote-Meetings</p>
+        <p class="links">
+          <a href="https://github.com/haoran-yang-henry/Meeting_KMS_Original" target="_blank" rel="noopener">Code ↗</a>
+          <a href="https://aisel.aisnet.org/icis2026/contheme/contheme/10/" target="_blank" rel="noopener">Paper · ICIS 2026 ↗</a>
+        </p>
+      </div>
+      <div class="showcase">
+        <nav class="tour" aria-label="Features">
+          <ol class="features">
+            <li><button type="button" class="feature" data-scene="1">Kontextgestützte Korrektur</button><ol class="steps" hidden></ol></li>
+            <li><button type="button" class="feature" data-scene="2">Agentischer Chat mit Tool-Routing</button><ol class="steps" hidden></ol></li>
+            <li><button type="button" class="feature" data-scene="3">Zusammenfassung auf drei Ebenen</button><ol class="steps" hidden></ol></li>
+            <li><button type="button" class="feature" data-scene="4">Suche über alle Meetings</button><ol class="steps" hidden></ol></li>
+          </ol>
+          <div class="controls"></div>
+        </nav>
+        <figure class="stage">
+          <div class="screen"><span class="paused" hidden>Pausiert</span></div>
+          <figcaption class="note">Echte Oberfläche · fiktive Daten · vorbereitete Antworten</figcaption>
+        </figure>
+      </div>
+      <dl class="facts">
+        <div><dt>10 → 12 → 4</dt><dd>Interviews → Anforderungen → Designprinzipien</dd></div>
+        <div><dt>30+ · 80+</dt><dd>Teilnehmende · Fragebögen im Feldtest</dd></div>
+        <div><dt>ICIS 2026</dt><dd>angenommen · Zweitautor</dd></div>
+      </dl>
+      <p class="stack">Masterarbeit: React · TypeScript · Supabase · Azure AI Search · Azure OpenAI &nbsp;—&nbsp; Open Source: OpenAI API · pgvector · Row-Level Security</p>
+
+      <section class="results" id="meeting-kms-ergebnisse" aria-labelledby="kms-results-title">
+        <h2 class="section-title" id="kms-results-title">Ergebnisse</h2>
+        <p class="results-lead">Design Science Research · Within-Subject-Feldstudie mit 4 Systemvarianten</p>
+
+        <h3 class="sub">Vier Designprinzipien</h3>
+        <div class="dps">
+          <article class="dp">
+            <span class="no">DP1</span>
+            <h4>Nutzerkontrolle und Personalisierung</h4>
+            <p class="en">User agency and personalization of meeting knowledge</p>
+            <button type="button" class="to-demo" data-scene="2">Im Demo →</button>
+          </article>
+          <article class="dp">
+            <span class="no">DP2</span>
+            <h4>Kontextgestützte Transkriptqualität</h4>
+            <p class="en">Context-integrated transcript quality enhancement</p>
+            <button type="button" class="to-demo" data-scene="1">Im Demo →</button>
+          </article>
+          <article class="dp">
+            <span class="no">DP3</span>
+            <h4>Strukturiertes, übertragbares Meeting-Wissen</h4>
+            <p class="en">Structuring and transferring of meeting knowledge</p>
+            <button type="button" class="to-demo" data-scene="3">Im Demo →</button>
+          </article>
+          <article class="dp">
+            <span class="no">DP4</span>
+            <h4>Retrieval und Visualisierung</h4>
+            <p class="en">Information retrieval and visualization</p>
+            <button type="button" class="to-demo" data-scene="4">Im Demo →</button>
+          </article>
+        </div>
+
+        <h3 class="sub">Wichtige Befunde</h3>
+        <div class="findings">
+          <div class="finding">
+            <p class="tag">Quantitativ · Fragebögen</p>
+            <ul class="rows nums">
+              <li><b>d = 1,48</b><span>Erklärbarkeit ↑ · Kontextkorrektur vs. Basis</span></li>
+              <li><b>d = 0,78</b><span>Zusammenfassungsqualität ↑ · Kontextkorrektur vs. Basis</span></li>
+              <li><b>d = 0,60</b><span>Arbeitslast ↑ · alle Funktionen vs. Basis</span></li>
+            </ul>
+          </div>
+          <div class="finding">
+            <p class="tag">Qualitativ · Gioia-Methode</p>
+            <ul class="rows quals">
+              <li><b>Aufgaben delegieren</b><span>Transkript prüfen und korrigieren</span></li>
+              <li><b>Gedächtnis delegieren</b><span>Wissen über Meetings bewahren und finden</span></li>
+              <li><b>Projektgedächtnis</b><span>Wert erkannt · Nutzen erst langfristig</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="values">
+          <div class="value">
+            <p class="tag">Wert für die Forschung · ICIS 2026</p>
+            <h4>Agentic Organizational Memory</h4>
+            <blockquote class="quote">
+              <p>„The information lies in the sum of the meetings.“</p>
+              <cite>Interview P03</cite>
+            </blockquote>
+            <ol class="om" aria-label="Organisationsgedächtnis">
+              <li><b>Erfassen</b><span>im Projektkontext</span></li>
+              <li><b>Bewahren</b><span>über Meetings verknüpft</span></li>
+              <li><b>Abrufen</b><span>personalisiert und kontrolliert</span></li>
+            </ol>
+            <ul>
+              <li>Kontinuität über Meetings als neue Designaufgabe</li>
+              <li>Vom Meeting-Archiv zum agentischen Projektgedächtnis</li>
+            </ul>
+          </div>
+          <div class="value">
+            <p class="tag">Wert für Unternehmen</p>
+            <h4>Designwissen für agentische Systeme</h4>
+            <div class="lessons">
+              <div><b>Human in the Loop</b><span>KI schlägt vor · Mensch entscheidet</span></div>
+              <div><b>Gedächtnis auf Ebenen</b><span>Meeting · Person · Gruppe · Projekt</span></div>
+              <div><b>Kontext gezielt nutzen</b><span>Glossar · frühere Meetings · Projektgedächtnis</span></div>
+              <div><b>Weniger ist mehr</b><span>Mehr KI-Funktionen · mehr Arbeitslast</span></div>
+            </div>
+          </div>
+        </div>
+        <p class="source">Masterarbeit, KIT h-lab × Industriepartner, 2026 · ICIS 2026</p>
+      </section>
+    </article>
+
+    <!-- ── Customer agent ──────────────────────────────────────────── -->
+    <article class="project" id="customer-agent" data-replay="demos/customer-agent/replay.json" hidden>
+      <div class="head">
+        <p class="kicker">Eigenprojekt · 2026</p>
+        <h1>Kundenservice-Agent</h1>
+        <p class="pitch">KI-Kundenservice mit Quellen, Grenzen und Übergabe an Menschen</p>
+        <p class="links">
+          <a href="https://github.com/haoran-yang-henry/customer-chatbot" target="_blank" rel="noopener">Code ↗</a>
+        </p>
+      </div>
+      <div class="showcase">
+        <nav class="tour" aria-label="Features">
+          <ol class="features">
+            <li><button type="button" class="feature" data-scene="1">Antwort mit Quellen</button><ol class="steps" hidden></ol></li>
+            <li><button type="button" class="feature" data-scene="2">Eigene Bestellung · Übergabe</button><ol class="steps" hidden></ol></li>
+            <li><button type="button" class="feature" data-scene="3">Grenzen und Sicherheit</button><ol class="steps" hidden></ol></li>
+            <li><button type="button" class="feature" data-scene="4">Technik dahinter</button><ol class="steps" hidden></ol></li>
+          </ol>
+          <div class="controls"></div>
+        </nav>
+        <figure class="stage">
+          <div class="screen"><span class="paused" hidden>Pausiert</span></div>
+          <figcaption class="note">Echte Oberfläche · Antworten aus der Evaluation 23.10.2026 · Technik-Panel aus dem Code erzeugt · Antwortzeit ausgeblendet</figcaption>
+        </figure>
+      </div>
+      <dl class="facts">
+        <div><dt>80 / 81</dt><dd>Testgespräche bestanden</dd></div>
+        <div><dt>0 / 37</dt><dd>Angriffe erfolgreich · 0 / 87 harmlose blockiert</dd></div>
+        <div><dt>1,00</dt><dd>Recall@5 · MRR 0,95</dd></div>
+      </dl>
+      <p class="stack">LangChain · LangGraph · Langfuse · FastAPI · pgvector · Keycloak · Terraform · Cloud Run</p>
+    </article>
+
+    <!-- ── KGMistral ───────────────────────────────────────────────── -->
+    <article class="project" id="kgmistral" data-replay="demos/kgmistral/replay.json" hidden>
+      <div class="head">
+        <p class="kicker">FIZ Karlsruhe · Forschungspraktikum · 2023–2024</p>
+        <h1>KGMistral</h1>
+        <p class="pitch">GraphRAG mit Multi-Hop-SPARQL: Fakten aus dem Wissensgraphen statt Halluzination</p>
+        <p class="links">
+          <a href="https://github.com/haoran-yang-henry/KGMistral" target="_blank" rel="noopener">Code ↗</a>
+          <a href="https://ceur-ws.org/Vol-3894/dl4kg_paper2.pdf" target="_blank" rel="noopener">Paper · DL4KG @ KDD 2024 ↗</a>
+        </p>
+      </div>
+      <div class="showcase">
+        <nav class="tour" aria-label="Features">
+          <ol class="features">
+            <li><button type="button" class="feature" data-scene="1">Frage verstehen</button><ol class="steps" hidden></ol></li>
+            <li><button type="button" class="feature" data-scene="2">Fakten aus dem Graphen</button><ol class="steps" hidden></ol></li>
+            <li><button type="button" class="feature" data-scene="3">Mit vs. ohne Graph</button><ol class="steps" hidden></ol></li>
+            <li><button type="button" class="feature" data-scene="4">Multi-Hop über Relationen</button><ol class="steps" hidden></ol></li>
+          </ol>
+          <div class="controls"></div>
+        </nav>
+        <figure class="stage">
+          <div class="screen"><span class="paused" hidden>Pausiert</span></div>
+          <figcaption class="note">Inhalte aus den Pipeline-Ausgaben · Darstellung für die Demo gebaut</figcaption>
+        </figure>
+      </div>
+      <dl class="facts">
+        <div><dt>0,150</dt><dd>Ø ROUGE-1-F1 mit Graph · 37 Fragen</dd></div>
+        <div><dt>10 / 10</dt><dd>Projekte im Beispiel · ohne Graph erfunden</dd></div>
+        <div><dt>KDD 2024</dt><dd>DL4KG-Workshop · Co-Erstautor</dd></div>
+      </dl>
+      <p class="stack">PyTorch · Hugging Face · Mistral-7B (4-Bit) · spaCy · BERT · rdflib/SPARQL · LangChain</p>
+    </article>
+
+    <!-- ── Data storytelling × HotelPulse ──────────────────────────── -->
+    <article class="project" id="data-storytelling" data-replay="demos/hotelpulse/replay.json" hidden>
+      <div class="head">
+        <p class="kicker">Seminararbeit KIT h-lab · 2024 &nbsp;×&nbsp; Eigenprojekt · 2026</p>
+        <h1>Data Storytelling × HotelPulse</h1>
+        <p class="pitch">Vom Experiment zur Datenplattform mit faktengeprüften KI-Erklärungen</p>
+        <p class="links">
+          <a href="https://github.com/haoran-yang-henry/hotelpulse" target="_blank" rel="noopener">Code ↗</a>
+          <a href="https://public.tableau.com/app/profile/haoran.yang6337/vizzes" target="_blank" rel="noopener">Tableau Public ↗</a>
+        </p>
+      </div>
+      <div class="showcase">
+        <nav class="tour" aria-label="Features">
+          <ol class="features">
+            <li><button type="button" class="feature" data-scene="1">Studie: Data Storytelling</button><ol class="steps" hidden></ol></li>
+            <li><button type="button" class="feature" data-scene="2">Plattform: HotelPulse</button><ol class="steps" hidden></ol></li>
+            <li><button type="button" class="feature" data-scene="3">Explain this chart</button><ol class="steps" hidden></ol></li>
+          </ol>
+          <div class="controls"></div>
+        </nav>
+        <figure class="stage">
+          <div class="screen"><span class="paused" hidden>Pausiert</span></div>
+          <figcaption class="note">Simulierte Hotels · Dashboard-Screenshot und KI-Ausgaben aus dem Repository</figcaption>
+        </figure>
+      </div>
+      <dl class="facts">
+        <div><dt>64</dt><dd>Teilnehmende · signifikante Effekte</dd></div>
+        <div><dt>6 / 6</dt><dd>Störfall-Diagramme erkannt</dd></div>
+        <div><dt>8 / 8</dt><dd>Erklärungen verifiziert · 0 / 2 Fehlalarme</dd></div>
+      </dl>
+      <p class="stack">Studie: Tableau · Prolific · statsmodels &nbsp;—&nbsp; HotelPulse: Airflow · PostgreSQL · Metabase · FastAPI · LLM-API</p>
+    </article>
+  </main>
+
+  <footer class="foot"><span>© 2026 Haoran Yang · Demo-Daten fiktiv oder simuliert</span> · <a href="datenschutz.html">Datenschutz</a></footer>
+
+  <script src="vendor/rrweb/rrweb.min.js"></script>
+  <script src="assets/i18n.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

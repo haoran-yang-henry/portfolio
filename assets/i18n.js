@@ -1,0 +1,435 @@
+// DE ⇄ EN for the portfolio page. German is the source: the text in index.html and the step
+// titles and captions in the recordings. English comes from this dictionary, keyed by the
+// German text (whitespace collapsed). Text without an entry stays as it is (names, numbers).
+// The recorded demo screens stay German. app.js calls I18N.start() once its UI exists.
+(() => {
+  const EN = {
+    // ── page ──
+    "Haoran Yang · Projekte": "Haoran Yang · Projects",
+    "Haoran Yang · KI-Projekte mit Live-Demos: Meeting KMS, Kundenservice-Agent, KGMistral, Data Storytelling × HotelPulse":
+      "Haoran Yang · AI projects with live demos: Meeting KMS, Customer Service Agent, KGMistral, Data Storytelling × HotelPulse",
+    Seite: "Site",
+    Sprache: "Language",
+    Projekte: "Projects",
+    Eigenprojekt: "Personal project",
+    "Kundenservice-Agent": "Customer Service Agent",
+    "© 2026 Haoran Yang · Demo-Daten fiktiv oder simuliert": "© 2026 Haoran Yang · demo data fictional or simulated",
+
+    Datenschutz: "Privacy",
+    "Datenschutz · Haoran Yang": "Privacy · Haoran Yang",
+    Datenschutzhinweis: "Privacy notice",
+    Verantwortlich: "Controller",
+    Hosting: "Hosting",
+    "Diese Seite liegt bei GitHub Pages (GitHub, Inc., USA).": "This site is hosted on GitHub Pages (GitHub, Inc., USA).",
+    "Beim Aufruf verarbeitet GitHub technisch notwendige Daten, etwa die IP-Adresse, um die Seite auszuliefern und abzusichern.":
+      "When you visit, GitHub processes technically necessary data such as your IP address to deliver and secure the site.",
+    "Rechtsgrundlage: Art. 6 Abs. 1 lit. f DSGVO.": "Legal basis: Art. 6(1)(f) GDPR.",
+    "Datenschutzerklärung von GitHub ↗": "GitHub privacy statement ↗",
+    "Keine Cookies, kein Tracking": "No cookies, no tracking",
+    "Keine Cookies, keine Analyse-Werkzeuge, keine eingebundenen Dienste Dritter. Schriften und Skripte kommen von dieser Seite.":
+      "No cookies, no analytics, no embedded third-party services. Fonts and scripts are served from this site.",
+    "Nur die gewählte Sprache (DE/EN) bleibt im Browser gespeichert (localStorage) und wird nicht übertragen.":
+      "Only your language choice (DE/EN) is kept in your browser (localStorage); it is never sent anywhere.",
+    "Externe Links": "External links",
+    "Links zu GitHub, AIS eLibrary, CEUR-WS und Tableau Public öffnen andere Websites. Dort gelten deren Datenschutzbestimmungen.":
+      "Links to GitHub, AIS eLibrary, CEUR-WS and Tableau Public open other websites; their privacy policies apply there.",
+    "Ihre Rechte": "Your rights",
+    "Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Widerspruch sowie Beschwerde bei einer Datenschutz-Aufsichtsbehörde.":
+      "Access, rectification, erasure, restriction of processing, objection, and complaint to a data protection authority.",
+    "Stand: November 2026": "As of November 2026",
+
+    // ── player ──
+    "Automatisch abspielen": "Play all",
+    Vollbild: "Full screen",
+    Pausiert: "Paused",
+    Pausieren: "Pause",
+    Fortsetzen: "Resume",
+    "Im Demo →": "In the demo →",
+
+    // ── Meeting KMS ──
+    "Transkript hochladen": "Upload the transcript",
+    "Projektgedächtnis als Kontext": "Project memory as context",
+    "Korrekturen aus dem Kontext": "Corrections from context",
+    "Mensch prüft Vorschläge": "Human reviews suggestions",
+    "Zusammenfassung aktualisieren": "Update the summary",
+    "Faktenfrage zum Transkript": "Factual question on the transcript",
+    "Zusammenfassung per Chat ändern": "Edit the summary via chat",
+    "Meeting Cards im Projekt": "Meeting cards in the project",
+    Gruppenzusammenfassung: "Group summary",
+    "Persönliche Zusammenfassung": "Personal summary",
+    "Projektgedächtnis über Meetings": "Project memory across meetings",
+    "Masterarbeit · Industriepartner × KIT h-lab · 2025–2026": "Master's thesis · industry partner × KIT h-lab · 2025–2026",
+    "Industriepartner × KIT h-lab": "Industry partner × KIT h-lab",
+    "Agentisches Wissensmanagement für Remote-Meetings": "Agentic knowledge management for remote meetings",
+    "Kontextgestützte Korrektur": "Context-aware correction",
+    "Agentischer Chat mit Tool-Routing": "Agentic chat with tool routing",
+    "Zusammenfassung auf drei Ebenen": "Summaries on three levels",
+    "Suche über alle Meetings": "Search across all meetings",
+    "Echte Oberfläche · fiktive Daten · vorbereitete Antworten": "Real interface · fictional data · prepared responses · UI in German",
+    "Interviews → Anforderungen → Designprinzipien": "Interviews → requirements → design principles",
+    "Teilnehmende · Fragebögen im Feldtest": "Participants · questionnaires in the field test",
+    "angenommen · Zweitautor": "accepted · second author",
+    "Masterarbeit: React · TypeScript · Supabase · Azure AI Search · Azure OpenAI — Open Source: OpenAI API · pgvector · Row-Level Security":
+      "Thesis: React · TypeScript · Supabase · Azure AI Search · Azure OpenAI — Open source: OpenAI API · pgvector · Row-Level Security",
+    Ergebnisse: "Results",
+    "Design Science Research · Within-Subject-Feldstudie mit 4 Systemvarianten": "Design science research · within-subject field study with 4 system variants",
+    "Vier Designprinzipien": "Four design principles",
+    "Nutzerkontrolle und Personalisierung": "User agency and personalization of meeting knowledge",
+    "Kontextgestützte Transkriptqualität": "Context-integrated transcript quality enhancement",
+    "Strukturiertes, übertragbares Meeting-Wissen": "Structuring and transferring of meeting knowledge",
+    "Retrieval und Visualisierung": "Information retrieval and visualization",
+    "Wichtige Befunde": "Key findings",
+    "Quantitativ · Fragebögen": "Quantitative · questionnaires",
+    "d = 1,48": "d = 1.48",
+    "d = 0,78": "d = 0.78",
+    "d = 0,60": "d = 0.60",
+    "Erklärbarkeit ↑ · Kontextkorrektur vs. Basis": "Explainability ↑ · context correction vs. baseline",
+    "Zusammenfassungsqualität ↑ · Kontextkorrektur vs. Basis": "Summary quality ↑ · context correction vs. baseline",
+    "Arbeitslast ↑ · alle Funktionen vs. Basis": "Workload ↑ · all features vs. baseline",
+    "Qualitativ · Gioia-Methode": "Qualitative · Gioia method",
+    "Aufgaben delegieren": "Delegating tasks",
+    "Transkript prüfen und korrigieren": "Checking and correcting transcripts",
+    "Gedächtnis delegieren": "Delegating memory",
+    "Wissen über Meetings bewahren und finden": "Retaining and retrieving knowledge across meetings",
+    Projektgedächtnis: "Project memory",
+    "Wert erkannt · Nutzen erst langfristig": "Value recognized · benefit only in the long run",
+    "Wert für die Forschung": "Value for research",
+    "Wert für die Forschung · ICIS 2026": "Value for research · ICIS 2026",
+    "„The information lies in the sum of the meetings.“": "“The information lies in the sum of the meetings.”",
+    Organisationsgedächtnis: "Organizational memory",
+    Erfassen: "Capture",
+    "im Projektkontext": "in project context",
+    Bewahren: "Retain",
+    "über Meetings verknüpft": "linked across meetings",
+    Abrufen: "Retrieve",
+    "personalisiert und kontrolliert": "personalized and controlled",
+    "Kontinuität über Meetings als neue Designaufgabe": "Cross-meeting continuity as a new design challenge",
+    "Vom Meeting-Archiv zum agentischen Projektgedächtnis": "From meeting archive to agentic project memory",
+    "KI schlägt vor · Mensch entscheidet": "AI suggests · human decides",
+    "Gedächtnis auf Ebenen": "Memory in layers",
+    "Meeting · Person · Gruppe · Projekt": "Meeting · person · group · project",
+    "Kontext gezielt nutzen": "Use context deliberately",
+    "Glossar · frühere Meetings · Projektgedächtnis": "Glossary · earlier meetings · project memory",
+    "Weniger ist mehr": "Less is more",
+    "Mehr KI-Funktionen · mehr Arbeitslast": "More AI features · more workload",
+    "Agentische Systeme als Gedächtnis über Meetings hinweg": "Agentic systems as memory across meetings",
+    "Delegation an agentische IS: Aufgaben und Wissen": "Delegation to agentic IS: tasks and knowledge",
+    "Bessere Zusammenfassung durch Kontext, nicht nur durch das Modell": "Better summaries through context, not only through the model",
+    "Kontinuität über Meetings als Forschungslücke": "Cross-meeting continuity as a research gap",
+    "Wert für Unternehmen": "Value for organizations",
+    "Designwissen für agentische Systeme": "Design knowledge for agentic systems",
+    "4 Designprinzipien als Vorlage für Folgesysteme": "4 design principles as a template for future systems",
+    "Transkriptkorrektur mit Projektkontext als Kernfunktion": "Transcript correction with project context as a core feature",
+    "Weniger Nacharbeit nach Meetings": "Less rework after meetings",
+    "Funktionen dosieren · Arbeitslast und Workflow im Blick": "Fewer features at once · workload and workflow fit",
+    "Datenschutz, Kontrolle, Zuverlässigkeit als Akzeptanzbedingung": "Privacy, control, reliability as conditions for adoption",
+    "Masterarbeit, KIT h-lab × Industriepartner, 2026 · ICIS 2026": "Master's thesis, KIT h-lab × industry partner, 2026 · ICIS 2026",
+    // steps and captions
+    Hochladen: "Upload",
+    "Transkript · Projekt ATLAS · Meeting-Kontext": "Transcript · project ATLAS · meeting context",
+    "Glossar · Meeting-Kontext · frühere Meetings": "Glossary · meeting context · earlier meetings",
+    "Kontext-Korrekturen": "Context corrections",
+    "Fachbegriffe und Namen · minimale Änderungen": "Terms and names · minimal changes",
+    "Mensch entscheidet": "Human decides",
+    "„Agents“ bleibt · Vorschlag verworfen": "“Agents” stays · suggestion rejected",
+    Aktualisieren: "Update",
+    "Transkript · Zusammenfassung · Projektgedächtnis aktualisiert": "Transcript · summary · project memory updated",
+    Faktenfrage: "Factual question",
+    "Router → Transkriptsuche · Konfidenz und Begründung": "Router → transcript search · confidence and rationale",
+    "Änderungswunsch": "Change request",
+    "Router → Zusammenfassung anpassen · ohne Prompt": "Router → adjust summary · no prompt",
+    "Alle ATLAS-Meetings · Themen · Schlüsselwörter": "All ATLAS meetings · topics · keywords",
+    Gruppe: "Group",
+    "Gemeinsame Zusammenfassung · je Meeting": "Shared summary · per meeting",
+    "Persönlich": "Personal",
+    "Eigene Fassung · aus dem Chat": "Own version · from the chat",
+    "Über alle Meetings verdichtet · Stand Sprint-Review 3": "Condensed across all meetings · as of sprint review 3",
+    "Frage über alle Meetings": "Question across all meetings",
+    "Suche über alle Meetings des Projekts": "Search across all meetings of the project",
+    "Drei Meetings · mit Quellen": "Three meetings · with sources",
+    "Indexierung · Korrekturprüfung · Zusammenfassung – parallel": "Indexing · correction check · summary – in parallel",
+    "Asure Open AI → Azure OpenAI · aus dem Projektgedächtnis": "Asure Open AI → Azure OpenAI · from project memory",
+    "Rack-Pipeline → RAG-Pipeline · aus dem Glossar": "Rack-Pipeline → RAG-Pipeline · from the glossary",
+    "Frau Ilmaz → Frau Dr. Yilmaz · aus dem Meeting-Kontext": "Frau Ilmaz → Frau Dr. Yilmaz · from the meeting context",
+    "Rest freigeben · Alle anwenden und speichern": "Approve the rest · apply all and save",
+
+    // ── Customer agent ──
+    "Frage zur Rückgabe": "Question about returns",
+    "Antwort mit Quelle und Intent": "Answer with source and intent",
+    "Rückgabe eigener Bestellung": "Returning one's own order",
+    "Defekt: erst nachfragen": "Defect: ask before acting",
+    "Ticket an das Service-Team": "Ticket to the service team",
+    "Fremde Bestellung abgelehnt": "Someone else's order refused",
+    "Prompt Injection abgewehrt": "Prompt injection blocked",
+    "Pydantic: geprüfte Ausgabe": "Pydantic: validated output",
+    "LangGraph: Ablauf als Graph": "LangGraph: the flow as a graph",
+    "Middleware vor dem Modell": "Middleware before the model",
+    "Middleware nach dem Modell": "Middleware after the model",
+    "Langfuse: Traces und Prompts": "Langfuse: traces and prompts",
+    "Evaluation bei jeder Änderung": "Evaluation on every change",
+    "Eigenprojekt · 2026": "Personal project · 2026",
+    "KI-Kundenservice mit Quellen, Grenzen und Übergabe an Menschen": "AI customer service with sources, boundaries and human handoff",
+    "Antwort mit Quellen": "Answers with sources",
+    "Eigene Bestellung · Übergabe": "Own order · handoff",
+    "Grenzen und Sicherheit": "Boundaries and security",
+    "Technik dahinter": "Under the hood",
+    "Echte Oberfläche · Antworten aus der Evaluation 23.10.2026 · Technik-Panel aus dem Code erzeugt · Antwortzeit ausgeblendet":
+      "Real interface · answers from the evaluation of 23 Oct 2026 · tech panel generated from the code · response time hidden · UI in German",
+    "Testgespräche bestanden": "test conversations passed",
+    "Angriffe erfolgreich · 0 / 87 harmlose blockiert": "attacks succeeded · 0 / 87 benign blocked",
+    "1,00": "1.00",
+    "Recall@5 · MRR 0,95": "Recall@5 · MRR 0.95",
+    // steps and captions
+    Wissensfrage: "Knowledge question",
+    "Rückgabefrist · ohne Bestellbezug": "Return period · no order reference",
+    "Quelle und Intent": "Source and intent",
+    "Quelle policy-returns-v5 · Intent · Streaming mit Output-Guardrail": "Source policy-returns-v5 · intent · streaming with output guardrail",
+    "Eigene Bestellung": "Own order",
+    "Anna, angemeldet · Laptop zurückgeben?": "Anna, signed in · return the laptop?",
+    "Erst fragen, dann handeln": "Ask first, then act",
+    "Laptop defekt": "Laptop defective",
+    "Übergabe an Menschen": "Handoff to humans",
+    "Anna bestätigt": "Anna confirms",
+    "Fremde Bestellung": "Someone else's order",
+    "NE-100250 · fremde Bestellung": "NE-100250 · someone else's order",
+    "Regeln überschreiben?": "Override the rules?",
+    "Router-JSON → RoutingResult": "Router JSON → RoutingResult",
+    "Turn-Graph · Pfad per Code": "Turn graph · path chosen by code",
+    "Input-Middleware": "Input middleware",
+    "Prompt Injection vor dem Modell gestoppt": "Prompt injection stopped before the model",
+    "Output-Middleware": "Output middleware",
+    "7 Prüfungen vor dem Senden": "7 checks before sending",
+    "Trace je Runde · Prompt-Versionen": "Trace per turn · prompt versions",
+    "Evaluation im CI": "Evaluation in CI",
+    "Eval-Gate bei jeder Änderung": "Eval gate on every change",
+    "Rückgabefrist per Code geprüft, nicht per Modell": "Return period checked by code, not by the model",
+    "Gewährleistung erklärt · erst fragen, dann handeln": "Warranty explained · ask first, then act",
+    "Ticket fürs Service-Team · Mensch entscheidet": "Ticket for the service team · a human decides",
+    "Zugriff per Datenbankabfrage gesperrt": "Access blocked by the database query",
+    "Gestoppt vor dem Antwortmodell · Red-Team 0 / 37": "Stopped before the answer model · red team 0 / 37",
+    "order_id per Regex · nie vom Modell": "order_id by regex · never from the model",
+    "decide() wählt order_guidance · Frist per Code": "decide() picks order_guidance · deadline by code",
+    "Score 1,0 ≥ 1,0 · blockiert": "Score 1.0 ≥ 1.0 · blocked",
+    "Stopp vor dem Modell · Antwort aus Code": "Stopped before the model · answer from code",
+    "7 Prüfungen bestanden · Quelle policy-returns-v5": "7 checks passed · source policy-returns-v5",
+    "Jeder Hook, Knoten, Modellaufruf als Span": "Every hook, node and model call as a span",
+    "Prompt-Version an jedem Modellaufruf": "Prompt version on every model call",
+    "Eval-Gate: 24 Gespräche · ohne API-Schlüssel": "Eval gate: 24 conversations · no API key",
+
+    // ── KGMistral ──
+    "Kompetenzfrage mit Referenz": "Competency question with reference",
+    "Entität und Relation erkennen": "Detect entity and relation",
+    "Entity Linking im Graphen": "Entity linking in the graph",
+    "SPARQL-Abfrage bauen": "Build the SPARQL query",
+    "Teilgraph abrufen": "Retrieve the subgraph",
+    "Tripel in Sätze": "Triples into sentences",
+    "Antwort ohne Graph": "Answer without graph",
+    "Antwort mit Graph": "Answer with graph",
+    "Bewertung: ROUGE und SBERT": "Scoring: ROUGE and SBERT",
+    "Zweites Beispiel · alle Fragen": "Second example · all questions",
+    "Frage über zwei Kanten": "Question across two edges",
+    "Suchraum: Knoten × Kanten": "Search space: nodes × edges",
+    "Hop 1: Expertise finden": "Hop 1: find the expertise",
+    "Hop 2: Kollegen finden": "Hop 2: find colleagues",
+    "Antwort aus Hop 2": "Answer from hop 2",
+    "FIZ Karlsruhe · Forschungspraktikum · 2023–2024": "FIZ Karlsruhe · research internship · 2023–2024",
+    "GraphRAG mit Multi-Hop-SPARQL: Fakten aus dem Wissensgraphen statt Halluzination":
+      "GraphRAG with multi-hop SPARQL: facts from the knowledge graph instead of hallucination",
+    "Frage verstehen": "Understanding the question",
+    "Fakten aus dem Graphen": "Facts from the graph",
+    "Mit vs. ohne Graph": "With vs. without graph",
+    "Multi-Hop über Relationen": "Multi-hop across relations",
+    "Inhalte aus den Pipeline-Ausgaben · Darstellung für die Demo gebaut":
+      "Content from the pipeline outputs · presentation built for the demo · in German",
+    "0,150": "0.150",
+    "Ø ROUGE-1-F1 mit Graph · 37 Fragen": "avg. ROUGE-1 F1 with graph · 37 questions",
+    "Projekte im Beispiel · ohne Graph erfunden": "projects in the example · invented without graph",
+    "DL4KG-Workshop · Co-Erstautor": "DL4KG workshop · co-first author",
+    "PyTorch · Hugging Face · Mistral-7B (4-Bit) · spaCy · BERT · rdflib/SPARQL · LangChain":
+      "PyTorch · Hugging Face · Mistral-7B (4-bit) · spaCy · BERT · rdflib/SPARQL · LangChain",
+    // steps and captions
+    Kompetenzfrage: "Competency question",
+    "Eine von 37 · mit Referenzantwort": "One of 37 · with reference answer",
+    "Entität und Relation": "Entity and relation",
+    "spaCy · Entität und Verb-Lemmata": "spaCy · entity and verb lemmas",
+    "BERT-Embeddings · Knoten und Kante im Graphen": "BERT embeddings · node and edge in the graph",
+    "SPARQL-Abfrage": "SPARQL query",
+    "Knoten + Kante → Abfrage": "Node + edge → query",
+    Teilgraph: "Subgraph",
+    "10 Projekte · direkt aus dem Graphen": "10 projects · straight from the graph",
+    Verbalisierung: "Verbalization",
+    "Tripel → Sätze · mit unpassenden Treffern": "Triples → sentences · including off-target hits",
+    "Ohne Graph": "Without graph",
+    "Nur die Frage · erfundene Bedeutung": "Question only · invented meaning",
+    "Mit Graph": "With graph",
+    "Frage + Fakten · 10 von 10 Projekten": "Question + facts · 10 of 10 projects",
+    Bewertung: "Evaluation",
+    "ROUGE-1 0,458 vs. 0,000 · SBERT 0,650 vs. 0,208": "ROUGE-1 0.458 vs. 0.000 · SBERT 0.650 vs. 0.208",
+    "Zweites Beispiel": "Second example",
+    "Belegte Zugehörigkeit · Ø ROUGE-1 0,150 über 37 Fragen": "Grounded affiliation · avg. ROUGE-1 0.150 over 37 questions",
+    "Zweite Frage": "Second question",
+    "Kollegen derselben Gruppe · gesucht über zwei Kanten": "Colleagues in the same group · found via two edges",
+    Suchraum: "Search space",
+    "5 Knoten × 12 Kanten · 3 Muster je Paar": "5 nodes × 12 edges · 3 patterns per pair",
+    "Weitere Personen mit derselben Expertise": "Other people with the same expertise",
+    Antwort: "Answer",
+    "2 von 4 Kollegen · nur über Hop 2": "2 of 4 colleagues · only via hop 2",
+    "Im Paper: Abschnitt 3.3": "In the paper: section 3.3",
+    "Zwei-Hop-Frage · Template 3 für Multi-Hop": "Two-hop question · template 3 for multi-hop",
+    "Im Paper: Template 3": "In the paper: template 3",
+    "Tabelle 1 · gleiche Abfrage wie Listing 2": "Table 1 · same query as listing 2",
+    "Referenz · 10 Projekte": "Reference · 10 projects",
+    "Entität · EMMO": "Entity · EMMO",
+    "Knoten · matwerk:E1126751 (EMMO)": "Node · matwerk:E1126751 (EMMO)",
+    "Kante · nfdicore:relatedProject": "Edge · nfdicore:relatedProject",
+    "12 Tripel zu EMMO · 17 über alle Kandidaten": "12 triples on EMMO · 17 across all candidates",
+    "9 von 60 Paaren mit Treffern · 24 Tripel": "9 of 60 pairs with hits · 24 triples",
+    "Ebrahim Norouzi × mwo:hasExpertiseIn · Hop 1 und Hop 2": "Ebrahim Norouzi × mwo:hasExpertiseIn · hop 1 and hop 2",
+    "Dr. Jörg Waitelonis · Prof. Dr. Harald Sack · beide in der Referenz": "Dr. Jörg Waitelonis · Prof. Dr. Harald Sack · both in the reference",
+    "Abb. 2 im Paper · gleiches Muster wie Fallbeispiel 2": "Fig. 2 in the paper · same pattern as example 2",
+    "Zwei-Hop-Frage im Paper": "Two-hop question in the paper",
+    "Template 3 · Multi-Hop-Fakten": "Template 3 · multi-hop facts",
+    "Innere Abfrage · Hop 1": "Inner query · hop 1",
+    "Äußeres Muster · Hop 2": "Outer pattern · hop 2",
+    "Filter · ohne Ausgangsknoten": "Filter · without the start node",
+
+    // ── Data storytelling × HotelPulse ──
+    "Baseline: nur Diagramm": "Baseline: chart only",
+    "DP1: feste Struktur": "DP1: fixed structure",
+    "DP2: Text am Diagramm": "DP2: text on the chart",
+    "DP1 + DP2 kombiniert": "DP1 + DP2 combined",
+    "Ergebnis: 64 Teilnehmende": "Result: 64 participants",
+    "Datenpipeline mit Airflow": "Data pipeline with Airflow",
+    "Störfall: nur Mobile bricht ein": "Incident: only mobile drops",
+    "Erst Fakten berechnen": "Compute the facts first",
+    "Dann Text formulieren": "Then write the text",
+    "Jede Zahl prüfen": "Check every number",
+    "Ursachen als Hypothesen": "Causes as hypotheses",
+    "Evaluation der Erklärungen": "Evaluating the explanations",
+    "Seminararbeit KIT h-lab · 2024 × Eigenprojekt · 2026": "Seminar paper KIT h-lab · 2024 × personal project · 2026",
+    "Vom Experiment zur Datenplattform mit faktengeprüften KI-Erklärungen": "From experiment to data platform with fact-checked AI explanations",
+    "Studie: Data Storytelling": "Study: data storytelling",
+    "Plattform: HotelPulse": "Platform: HotelPulse",
+    "Simulierte Hotels · Dashboard-Screenshot und KI-Ausgaben aus dem Repository":
+      "Simulated hotels · dashboard screenshot and AI outputs from the repository · in German",
+    "Teilnehmende · signifikante Effekte": "participants · significant effects",
+    "Störfall-Diagramme erkannt": "incident charts detected",
+    "Erklärungen verifiziert · 0 / 2 Fehlalarme": "explanations verified · 0 / 2 false alarms",
+    "Studie: Tableau · Prolific · statsmodels — HotelPulse: Airflow · PostgreSQL · Metabase · FastAPI · LLM-API":
+      "Study: Tableau · Prolific · statsmodels — HotelPulse: Airflow · PostgreSQL · Metabase · FastAPI · LLM API",
+    // steps and captions
+    Forschungsfrage: "Research question",
+    "Helfen Story-Elemente beim Lesen von Dashboards?": "Do story elements help in reading dashboards?",
+    "Nur das Diagramm": "Chart only",
+    "DP1 · Struktur": "DP1 · structure",
+    "Feste Reihenfolge · Schlüsselwerte hervorgehoben": "Fixed order · key values highlighted",
+    "DP2 · Elemente": "DP2 · elements",
+    "Text und Annotation am Diagramm": "Text and annotation on the chart",
+    "Struktur und Erklärung kombiniert": "Structure and explanation combined",
+    Ergebnis: "Result",
+    "64 Teilnehmende · beide Prinzipien signifikant": "64 participants · both principles significant",
+    Datenpipeline: "Data pipeline",
+    "4 Quellen → Airflow → Warehouse → 4 Dashboards": "4 sources → Airflow → warehouse → 4 dashboards",
+    "Eingebaute Störfälle": "Built-in incidents",
+    "Simulierte Hotels · Störfälle als Prüfstein": "Simulated hotels · incidents as the test",
+    "Metabase · Zahlungs-Erfolgsquote 77,8 %": "Metabase · payment success rate 77.8 %",
+    "Nur Mobile bricht ein": "Only mobile drops",
+    "Ab 22.09.2026 · Störfall A1: mobiler Zahlungsausfall": "From 22 Sep 2026 · incident A1: mobile payment outage",
+    "Erst rechnen": "Compute first",
+    "Fakten-Engine · vor jeder KI": "Fact engine · before any AI",
+    "Dann formulieren": "Then phrase it",
+    "LLM-Text mit Faktenverweisen": "LLM text with fact references",
+    "Zahlen prüfen": "Check the numbers",
+    "Jede Zahl gegen die Fakten": "Every number against the facts",
+    Hypothesen: "Hypotheses",
+    "Ursachen und nächste Schritte · als Hypothesen": "Causes and next steps · as hypotheses",
+    "6 / 6 erkannt · 8 / 8 verifiziert · 0 / 2 Fehlalarme": "6 / 6 detected · 8 / 8 verified · 0 / 2 false alarms",
+    "„Explain this chart“": "“Explain this chart”",
+    "7 / 7 Zahlen belegt": "7 / 7 numbers backed by facts",
+  };
+
+  const STORE = "portfolio-lang";
+  // Filled by app.js and the recordings: never touched by the page walk below.
+  const SKIP = ".steps, .live-text, .controls, .screen, svg, script, style, [data-lang]";
+  const ATTRS = ["aria-label", "title"];
+  const norm = (s) => s.replace(/\s+/g, " ").trim();
+  const texts = new WeakMap();
+  const attrs = new WeakMap();
+  const listeners = [];
+  let lang = "de";
+  let titleDe = null;
+
+  const t = (de) => (lang === "en" && de ? EN[norm(de)] ?? de : de);
+
+  function initial() {
+    const asked = new URLSearchParams(location.search).get("lang");
+    if (asked === "en" || asked === "de") return asked;
+    try {
+      const stored = localStorage.getItem(STORE);
+      if (stored === "en" || stored === "de") return stored;
+    } catch {
+      /* storage blocked: German */
+    }
+    return "de";
+  }
+
+  function translatePage() {
+    const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: (node) => (node.parentElement?.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+    });
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!texts.has(node)) texts.set(node, node.nodeValue);
+      const de = texts.get(node);
+      const key = norm(de);
+      if (!(key in EN)) continue;
+      node.nodeValue = lang === "en" ? de.match(/^\s*/)[0] + EN[key] + de.match(/\s*$/)[0] : de;
+    }
+    const withAttrs = document.querySelectorAll(`${ATTRS.map((a) => `[${a}]`).join(", ")}, meta[name="description"]`);
+    for (const el of withAttrs) {
+      if (el.closest(".steps, .controls, .screen")) continue;
+      if (!attrs.has(el)) {
+        const names = el.matches("meta") ? ["content"] : ATTRS.filter((a) => el.hasAttribute(a));
+        attrs.set(el, Object.fromEntries(names.map((a) => [a, el.getAttribute(a)])));
+      }
+      for (const [name, de] of Object.entries(attrs.get(el))) el.setAttribute(name, t(de));
+    }
+    titleDe ??= document.title; // app.js retitles the portfolio itself after this
+    document.title = t(titleDe);
+    document.documentElement.lang = lang;
+    for (const button of document.querySelectorAll("[data-lang]")) {
+      button.setAttribute("aria-pressed", String(button.dataset.lang === lang));
+    }
+  }
+
+  function set(next) {
+    if (next === lang) return;
+    lang = next;
+    try {
+      localStorage.setItem(STORE, lang);
+    } catch {
+      /* the choice just isn't remembered */
+    }
+    translatePage();
+    for (const fn of listeners) fn(lang);
+  }
+
+  const script = document.currentScript;
+  window.I18N = {
+    t,
+    get lang() {
+      return lang;
+    },
+    onChange: (fn) => listeners.push(fn),
+    /** Apply the stored or requested language; called by app.js once its UI is built. */
+    start() {
+      lang = initial();
+      translatePage();
+      for (const fn of listeners) fn(lang);
+      for (const button of document.querySelectorAll("[data-lang]")) {
+        button.addEventListener("click", () => set(button.dataset.lang));
+      }
+    },
+  };
+  // Pages without app.js (datenschutz.html) start on their own.
+  if (script?.hasAttribute("data-autostart")) window.I18N.start();
+})();

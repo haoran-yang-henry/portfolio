@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- H for Haoran, with small wings: a messenger mark (original drawing) -->
+  <rect width="64" height="64" rx="14" fill="#0c0c0d"/>
+  <g fill="#ffffff">
+    <rect x="22" y="15" width="6" height="34" rx="1.5"/>
+    <rect x="36" y="15" width="6" height="34" rx="1.5"/>
+    <rect x="22" y="29.5" width="20" height="5" rx="1.5"/>
+  </g>
+  <g fill="none" stroke="#9cc3ff" stroke-width="2.6" stroke-linecap="round">
+    <path d="M20 20 C 15 19, 11 16, 8 12"/>
+    <path d="M20 25 C 14 24.5, 10 22.5, 7 19.5"/>
+    <path d="M20 30 C 15 30, 12 29, 9.5 27"/>
+    <path d="M44 20 C 49 19, 53 16, 56 12"/>
+    <path d="M44 25 C 50 24.5, 54 22.5, 57 19.5"/>
+    <path d="M44 30 C 49 30, 52 29, 54.5 27"/>
+  </g>
+</svg>

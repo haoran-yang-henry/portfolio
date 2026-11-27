@@ -1,0 +1,4 @@
+/* Demo copy only (linked by scripts/build-meeting-kms-demo.sh).
+   The summary's two buttons wrap instead of running out of the right column: while the summary
+   regenerates, the left label ("Zusammenfassung wird neu generiert …") is wider than the column. */
+div.flex.gap-2.mt-2.shrink-0 { flex-wrap: wrap; }

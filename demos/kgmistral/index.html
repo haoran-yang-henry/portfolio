@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KGMistral · Fallbeispiel</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../../demo-kit/demo-kit.css" />
+  <script type="module" src="app.js"></script>
+  <meta name="description" content="KGMistral · Demo">
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+  <div class="paper">
+    <header class="title">
+      <div>
+        <h1>KGMistral</h1>
+        <p class="sub">Antworten eines Sprachmodells mit Fakten aus einem Wissensgraphen</p>
+      </div>
+      <p class="venue">FIZ Karlsruhe · DL4KG @ KDD 2024</p>
+    </header>
+
+    <figure class="pipeline">
+      <ol>
+        <li data-stage="1"><b>Frage</b><i>Kompetenzfrage</i></li>
+        <li data-stage="2"><b>NER &amp; RE</b><i>spaCy</i></li>
+        <li data-stage="3"><b>Entity Linking</b><i>BERT-Embeddings</i></li>
+        <li data-stage="4"><b>Abfrage</b><i>SPARQL · rdflib</i></li>
+        <li data-stage="5"><b>Verbalisierung</b><i>Tripel → Sätze</i></li>
+        <li data-stage="6"><b>Generierung</b><i>Mistral-7B · 4-Bit</i></li>
+        <li data-stage="7"><b>Bewertung</b><i>ROUGE · SBERT</i></li>
+      </ol>
+      <figcaption><span class="no">Abb. 1</span>Pipeline von KGMistral</figcaption>
+    </figure>
+
+    <div class="example">
+      <span class="label">Kompetenzfrage</span>
+      <q id="question"></q>
+      <span class="meta" id="question-meta"></span>
+    </div>
+
+    <main class="body">
+      <section class="stage" data-stage="1">
+        <h2><span class="no">1</span>Fallbeispiel<em>Aufbau der Evaluation</em></h2>
+        <div class="cols">
+          <div>
+            <p class="cap above"><span class="no">Tabelle 1</span>Versuchsaufbau</p>
+            <table class="bt" id="setup"></table>
+          </div>
+          <div>
+            <p class="cap above"><span class="no">Tabelle 2</span>Referenzantwort zur Frage</p>
+            <table class="bt" id="reference"></table>
+          </div>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="2">
+        <h2><span class="no">2</span>Entität und Relation<em>spaCy · benannte Entitäten und Verben</em></h2>
+        <p class="annotated" id="annotated"></p>
+        <div class="pair" id="pair">
+          <span class="var rv">e</span><span class="rv">=&nbsp;<b id="pair-entity"></b><small>benannte Entität</small></span>
+          <span class="var rv">r</span><span class="rv">=&nbsp;<b id="pair-relation"></b><small>Verb-Lemmata</small></span>
+        </div>
+        <p class="cap"><span class="no">Abb. 2</span>Extraktion aus der Frage</p>
+      </section>
+
+      <section class="stage" data-stage="3">
+        <h2><span class="no">3</span>Entity Linking<em>Abgleich mit Knoten- und Kantenlabels über BERT-Embeddings</em></h2>
+        <div class="cols">
+          <div>
+            <p class="cap above"><span class="no">Tabelle 3</span>Knoten für <i>e</i></p>
+            <table class="bt" id="cand-entities"></table>
+          </div>
+          <div>
+            <p class="cap above"><span class="no">Tabelle 4</span>Kanten für <i>r</i></p>
+            <table class="bt" id="cand-relations"></table>
+          </div>
+        </div>
+        <p class="cap">Rang nach Embedding-Ähnlichkeit · fett: Auswahl</p>
+      </section>
+
+      <section class="stage" data-stage="4">
+        <h2><span class="no">4</span>Abfrage<em>SPARQL auf dem RDF-Graphen</em></h2>
+        <div class="listing" id="listing">
+          <span class="gutter mono" id="gutter"></span><code class="mono" id="sparql"></code>
+        </div>
+        <p class="cap"><span class="no">Listing 1</span>Abfrage aus <span class="mono inline">sparql_query.py</span></p>
+        <figure class="graph-figure rv" id="graph-figure">
+          <svg class="graph" id="graph" viewBox="0 0 1180 258" role="img" aria-label="Teilgraph um EMMO"></svg>
+          <figcaption><span class="no">Abb. 3</span><span id="graph-caption"></span></figcaption>
+        </figure>
+      </section>
+
+      <section class="stage" data-stage="5">
+        <h2><span class="no">5</span>Verbalisierung<em>Tripel → Sätze als Kontext für das Sprachmodell</em></h2>
+        <p class="cap above"><span class="no">Tabelle 5</span><span id="context-caption"></span></p>
+        <ol class="sentences" id="context"></ol>
+      </section>
+
+      <section class="stage" data-stage="6">
+        <h2><span class="no">6</span>Generierung<em>Mistral-7B-Instruct · dieselbe Frage, zwei Bedingungen</em></h2>
+        <p class="cap above"><span class="no">Tabelle 6</span>Antworten im Vergleich</p>
+        <table class="bt answers">
+          <thead><tr><th>Bedingung</th><th>Antwort</th><th>Befund</th></tr></thead>
+          <tbody>
+            <tr id="row-no"><td class="cond">ohne Graph</td><td id="answer-no"></td><td class="finding bad rv" id="finding-no"></td></tr>
+            <tr id="row-kg"><td class="cond">mit Graph</td><td id="answer-kg"></td><td class="finding good rv" id="finding-kg"></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="stage" data-stage="7">
+        <h2><span class="no">7</span>Bewertung<em>gegen die Referenzantwort</em></h2>
+        <div class="cols scores-row" id="scores-row">
+          <div>
+            <p class="cap above"><span class="no">Tabelle 7</span>Metriken für dieses Beispiel</p>
+            <table class="bt" id="scores"></table>
+            <p class="math rv" id="formula"></p>
+          </div>
+          <figure class="chart-figure">
+            <svg class="chart" id="chart" viewBox="0 0 440 190" role="img" aria-label="Metriken mit und ohne Graph"></svg>
+            <figcaption><span class="no">Abb. 4</span>Mit und ohne Graph</figcaption>
+          </figure>
+        </div>
+        <div class="second rv" id="second">
+          <p class="cap above"><span class="no">Tabelle 8</span><span id="second-caption"></span></p>
+          <table class="bt" id="second-table"></table>
+          <p class="mean" id="mean"></p>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="mh1">
+        <h2><span class="no">4</span>Multi-Hop-Abfrage<em>Suchraum aus Entity Linking × Kanten</em></h2>
+        <p class="given" id="mh-given"></p>
+        <p class="cap above"><span class="no">Tabelle 9</span><span id="mh-space-caption"></span></p>
+        <table class="matrix" id="mh-matrix"></table>
+        <p class="legend" id="mh-legend"></p>
+        <p class="tally rv" id="mh-tally"></p>
+      </section>
+
+      <section class="stage" data-stage="mh2">
+        <h2><span class="no">4</span>Multi-Hop-Abfrage<em>zwei Kanten über einen gemeinsamen Knoten</em></h2>
+        <figure class="path-figure">
+          <svg class="graph" id="mh-path" viewBox="0 0 1180 218" role="img" aria-label="Pfad über zwei Kanten"></svg>
+          <figcaption><span class="no">Abb. 5</span><span id="mh-path-caption"></span></figcaption>
+        </figure>
+        <div class="listing lines" id="mh-listing">
+          <span class="gutter mono" id="mh-gutter"></span><code class="mono" id="mh-query"></code>
+        </div>
+        <p class="cap"><span class="no">Listing 2</span>2-Hop-Abfrage aus <span class="mono inline">search_related_head_entities()</span> · Präfixe gekürzt</p>
+      </section>
+
+      <section class="stage" data-stage="mh3">
+        <h2><span class="no">6</span>Antwort<em>Fallbeispiel 2 · Mistral-7B-Instruct</em></h2>
+        <p class="cap above"><span class="no">Tabelle 10</span>Antworten im Vergleich</p>
+        <table class="bt answers">
+          <thead><tr><th>Bedingung</th><th>Antwort</th><th>Befund</th></tr></thead>
+          <tbody>
+            <tr><td class="cond">Referenz</td><td id="mh-reference"></td><td class="finding"></td></tr>
+            <tr id="mh-row-no"><td class="cond">ohne Graph</td><td id="mh-answer-no"></td><td class="finding bad rv" id="mh-finding-no"></td></tr>
+            <tr id="mh-row-kg"><td class="cond">mit Graph</td><td id="mh-answer-kg"></td><td class="finding rv" id="mh-finding-kg"></td></tr>
+          </tbody>
+        </table>
+        <div class="mh-bottom">
+          <div>
+            <p class="cap above"><span class="no">Tabelle 11</span>Metriken für Fallbeispiel 2</p>
+            <table class="bt" id="mh-scores"></table>
+          </div>
+          <p class="mh-point rv" id="mh-point"></p>
+        </div>
+      </section>
+
+      <section class="stage" data-stage="paper">
+        <h2><span class="no">4</span>Im Paper<em id="paper-sub"></em></h2>
+        <div class="viewer" id="viewer">
+          <div class="sheet" id="sheet">
+            <img data-page="4" src="assets/paper-p4.png" alt="Paper, Seite 4" />
+            <img data-page="5" src="assets/paper-p5.png" alt="Paper, Seite 5" />
+            <div class="marks" id="sheet-marks"></div>
+          </div>
+          <span class="page-label" id="page-label"></span>
+        </div>
+        <p class="cap"><span class="no">Abb. 6</span><span id="paper-caption"></span></p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

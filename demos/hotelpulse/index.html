@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HotelPulse · Data Storytelling</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="../../demo-kit/demo-kit.css" />
+  <script type="module" src="app.js"></script>
+  <meta name="description" content="Data Storytelling × HotelPulse · Demo">
+  <meta name="robots" content="noindex, nofollow">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="logo">HP</span><div><strong>HotelPulse</strong><span>Data Storytelling · von der Studie zur Plattform</span></div></div>
+  </header>
+
+  <main class="stage">
+    <!-- Scene 1: the study -->
+    <section class="view" id="view-study" hidden>
+      <aside class="study-info">
+        <p class="kicker" id="study-where"></p>
+        <h2>Hilft eine Story beim Lesen von Dashboards?</h2>
+        <ul class="principles" id="principles"></ul>
+        <p class="muted" id="study-design"></p>
+        <div class="result" id="study-result" hidden>
+          <div class="result-head">Ergebnis</div>
+          <p id="study-participants"></p>
+          <p id="study-text"></p>
+          <p class="muted small" id="study-material"></p>
+        </div>
+      </aside>
+      <div class="study-stage">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab" data-variant="baseline">Baseline</button>
+          <button type="button" class="tab" data-variant="dp1">DP1 · Struktur</button>
+          <button type="button" class="tab" data-variant="dp2">DP2 · Elemente</button>
+          <button type="button" class="tab" data-variant="both">DP1 + DP2</button>
+        </div>
+        <div class="tiles" id="tiles">
+          <div class="tile"><span>1 · Vorher</span><strong>84,7 %</strong><small>Mobile, im Schnitt</small></div>
+          <div class="tile hot"><span>2 · Ab Woche 21.09.</span><strong>41,4 %</strong><small>Mobile, im Schnitt</small></div>
+          <div class="tile"><span>3 · Desktop im selben Zeitraum</span><strong>78,8 %</strong><small>typisch 85,0 %</small></div>
+        </div>
+        <div class="chart-frame">
+          <div class="chart-card" id="chart-card">
+            <div class="band" id="band"></div>
+            <div class="dot" id="dot-drop"></div>
+            <div class="dot" id="dot-min"></div>
+            <div class="callout" id="callout"><span>Nur Mobile bricht ein · ab 21.09.2026</span></div>
+          </div>
+        </div>
+        <p class="narrative" id="narrative">Mobile seit 21.09.: Ø 41,4 % statt 84,7 % · Desktop und Tablet stabil</p>
+      </div>
+    </section>
+
+    <!-- Scene 2: the platform -->
+    <section class="view" id="view-platform" hidden>
+      <div class="pipeline" id="pipeline">
+        <div class="stage-box sources" id="pl-sources"><h3>Quellen</h3><ul id="source-list"></ul></div>
+        <div class="arrow" id="pl-a1">→</div>
+        <div class="stage-box" id="pl-airflow"><h3>Apache Airflow</h3><p id="airflow-text"></p></div>
+        <div class="arrow" id="pl-a2">→</div>
+        <div class="stage-box" id="pl-warehouse"><h3 id="warehouse-title"></h3><p id="checks-text"></p></div>
+        <div class="arrow" id="pl-a3">→</div>
+        <div class="stage-box" id="pl-metabase"><h3>Metabase</h3><p id="metabase-text"></p></div>
+        <div class="arrow" id="pl-a4">→</div>
+        <div class="stage-box accent" id="pl-insight"><h3>Insight-Service</h3><p>„Explain this chart“: Fakten + KI-Erklärung</p></div>
+      </div>
+      <p class="pipeline-note muted" id="simulation-note"></p>
+      <div class="dashboard" id="dashboard" hidden>
+        <div class="dash-scroller" id="dash-scroller">
+          <div class="dash-image" id="dash-image">
+            <div class="dash-mark" id="mark-kpi"></div>
+            <div class="dash-mark" id="mark-chart"></div>
+            <div class="dash-mark" id="mark-drop"></div>
+            <div class="dash-mark" id="mark-explain"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Scene 3: explain this chart -->
+    <section class="view" id="view-explain" hidden>
+      <div class="explain">
+        <div class="facts">
+          <h3>Facts used <span>– computed from the chart's data before any AI is involved</span></h3>
+          <table><tbody id="facts"></tbody></table>
+        </div>
+        <div class="story">
+          <p class="kicker" id="ex-section"></p>
+          <h2 id="ex-chart"></h2>
+          <p class="muted small" id="ex-filters"></p>
+          <div class="card headline-card">
+            <p class="headline" id="ex-headline"></p>
+            <span class="verified" id="ex-badge" hidden></span>
+          </div>
+          <div class="card">
+            <h4>What the chart shows</h4>
+            <ul class="observations" id="ex-observations"></ul>
+          </div>
+          <div class="two" id="ex-more" hidden>
+            <div class="card"><h4>Possible causes <span>– hypotheses to verify</span></h4><ul class="small-list" id="ex-causes"></ul></div>
+            <div class="card"><h4>Recommended next steps</h4><ol class="small-list" id="ex-steps"></ol></div>
+          </div>
+          <p class="muted small" id="ex-footer"></p>
+        </div>
+      </div>
+      <div class="evaluation" id="evaluation" hidden>
+        <h3>Gemessen gegen die eingebauten Störfälle <span id="eval-model"></span></h3>
+        <div class="eval-grid" id="eval-rows"></div>
+        <p id="eval-finding"></p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
