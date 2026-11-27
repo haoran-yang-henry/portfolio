@@ -2,7 +2,7 @@
 
 Usage: python3 scripts/demo-head.py <index.html> "<description>"
 
-Removes Open Graph / Twitter / author meta tags (the demos are reached through the portfolio,
+Sets the title, removes Open Graph / Twitter / author meta tags (the demos are reached through the portfolio,
 whose own preview card is the one to share), sets the description and adds
 <meta name="robots" content="noindex, nofollow">. Safe to run more than once.
 """
@@ -20,4 +20,5 @@ html = re.sub(r'[ \t]*<meta\s+name="description"[^>]*>\s*\n?', "", html)
 head = (f'  <meta name="description" content="{description}">\n'
         '  <meta name="robots" content="noindex, nofollow">\n')
 html = html.replace("</head>", head + "</head>")
+html = re.sub(r"<title>.*?</title>", f"<title>{description}</title>", html, count=1, flags=re.S)
 open(path, "w", encoding="utf-8").write(html)

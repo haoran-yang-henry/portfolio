@@ -4,12 +4,12 @@
 #
 #   MEETING_KMS_DIR  checkout with the demo code (branch demo/autoplay)
 #   DEMO_BASE        URL path the demo is served under; must match where this
-#                    portfolio is hosted (default: portfolio at the site root)
+#                    portfolio is hosted (default: GitHub Pages project site /portfolio/)
 set -euo pipefail
 
 portfolio="$(cd "$(dirname "$0")/.." && pwd)"
 src="${MEETING_KMS_DIR:-$HOME/projects/meeting_kms_original/Meeting_KMS_OrigianlGIT/Meeting_KMS_Original-demo}"
-base="${DEMO_BASE:-/demos/meeting-kms/}"
+base="${DEMO_BASE:-/portfolio/demos/meeting-kms/}"
 out="$portfolio/demos/meeting-kms"
 
 cd "$src"
