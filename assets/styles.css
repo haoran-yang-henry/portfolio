@@ -1,4 +1,7 @@
 :root {
+  /* the demo fits the screen's height; the page is exactly as wide as tour + demo, centred */
+  --stage-w: calc((100svh - 200px) * 1.6);
+  --page-w: clamp(960px, calc(240px + 40px + var(--stage-w) + 64px), 1840px);
   --pause: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='3.5' y='2.5' width='3' height='11' rx='1' fill='black'/%3E%3Crect x='9.5' y='2.5' width='3' height='11' rx='1' fill='black'/%3E%3C/svg%3E");
   --loop: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M13.2 8.6A5.3 5.3 0 1 1 11.6 4'/%3E%3Cpath d='M12.2 1.8v2.9H9.3'/%3E%3C/svg%3E");
   --bg: #faf9f5; /* warm off-white page background; cards and components stay --card */
@@ -62,7 +65,7 @@ a { color: inherit; }
   align-items: center;
   gap: 24px;
   height: 56px;
-  padding: 0 32px;
+  padding: 0 max(32px, calc((100% - var(--page-w)) / 2 + 32px)); /* aligned with the page column */
   background: color-mix(in srgb, var(--bg) 84%, transparent);
   backdrop-filter: saturate(1.4) blur(14px);
   border-bottom: 1px solid var(--line);
@@ -108,7 +111,7 @@ html[lang="en"] .dp h4 { margin-bottom: 14px; }
 .card .card-tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: auto; padding-top: 8px; }
 .card-tags span { padding: 1px 8px; font-size: 12px; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; }
 
-main { max-width: 1840px; margin: 0 auto; padding: 16px 32px 56px; }
+main { max-width: var(--page-w); margin: 0 auto; padding: 16px 32px 56px; }
 .project { animation: enter 0.35s ease; scroll-margin-top: 72px; }
 .showcase { scroll-margin-top: 72px; } /* #project links keep the title below the sticky header */
 
@@ -207,7 +210,7 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
 .autoplay:hover, .autoplay[aria-pressed="true"] { color: var(--fg); }
 .autoplay svg { width: 11px; height: 11px; }
 
-.stage { margin: 0; width: min(100%, calc((100svh - 200px) * 1.6)); }
+.stage { margin: 0; width: min(100%, var(--stage-w)); }
 .screen {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -260,7 +263,7 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
 .facts dt { font-size: 22px; font-weight: 650; letter-spacing: -0.015em; }
 .facts dd { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
 .stack { margin: 18px 0 0; font-size: 13.5px; color: var(--faint); }
-.foot { max-width: 1840px; margin: 0 auto; padding: 0 32px 40px; font-size: 13px; color: var(--faint); }
+.foot { max-width: var(--page-w); margin: 0 auto; padding: 0 32px 40px; font-size: 13px; color: var(--faint); }
 
 /* Presentation mode */
 .showcase:fullscreen { align-items: center; padding: 32px 40px; background: var(--bg); }
