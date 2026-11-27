@@ -16,7 +16,11 @@
   };
   /** German source text → current language (assets/i18n.js). */
   const t = (de) => (window.I18N ? window.I18N.t(de) : de);
+  // On the start page the demo below plays without touching the URL; once a project is chosen
+  // (card, link, or a click/key in the project) the URL follows what plays.
+  let chosen = false;
   const setRoute = (value) => {
+    if (!chosen) return;
     const next = `#${value}`;
     if (location.hash !== next) history.replaceState(null, "", next);
   };
@@ -387,26 +391,47 @@
     return { id: projects.has(id) ? id : null, scene: Number(scene) || 0, step: Number(step) || 0 };
   };
 
-  function select(id, route = {}) {
+  function select(id, route = {}, choose = true) {
     const project = projects.get(id);
     if (active && active !== project) active.deactivate();
     cards.forEach((card) => card.setAttribute("aria-current", String(card.dataset.project === id)));
-    document.title = `${t(project.title)} · Haoran Yang`;
+    chosen ||= choose;
+    if (chosen) document.title = `${t(project.title)} · Haoran Yang`;
     if (active !== project || route.scene) {
       active = project;
-      project.activate(route);
+      project.activate(route).then(updateVisibility);
     }
   }
-  /** Bring the chosen project (or its results) below the sticky header. */
-  function reveal(project, results = false) {
-    const target = (results && project.article.querySelector(".results")) || project.article;
+  /** Bring the chosen project (its demo for a feature, or its results) below the sticky header. */
+  function reveal(project, route = {}) {
+    const article = project.article;
+    const target = (route.results && article.querySelector(".results")) || (route.scene && article.querySelector(".showcase")) || article;
     requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
 
+  // The demo only plays while it is on screen: not under the start page, not while reading the
+  // results, not in a background tab.
+  const onScreen = new Set();
+  function updateVisibility() {
+    const showcase = active?.article.querySelector(".showcase");
+    active?.visibility(document.hidden || !onScreen.has(showcase));
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) onScreen.add(entry.target);
+        else onScreen.delete(entry.target);
+      }
+      updateVisibility();
+    },
+    { threshold: 0.25 },
+  );
+  document.querySelectorAll(".showcase").forEach((showcase) => observer.observe(showcase));
+
   cards.forEach((card) =>
     card.addEventListener("click", () => {
-      setRoute(card.dataset.project);
       select(card.dataset.project);
+      setRoute(card.dataset.project);
       reveal(active);
     }),
   );
@@ -414,13 +439,20 @@
     const route = parse(location.hash);
     if (!route.id) return;
     select(route.id, route);
-    reveal(active, route.results);
+    reveal(active, route);
   });
-  document.addEventListener("visibilitychange", () => active?.visibility(document.hidden));
+  document.addEventListener("visibilitychange", updateVisibility);
+  const choose = () => {
+    if (chosen || !active) return;
+    chosen = true;
+    document.title = `${t(active.title)} · Haoran Yang`;
+  };
+  document.addEventListener("click", (event) => event.target.closest?.(".project") && choose(), true);
   document.addEventListener("keydown", (event) => {
     if (!active || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target;
     if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return;
+    if (["ArrowRight", "ArrowLeft"].includes(event.key) || event.code === "Space") choose();
     if (event.key === "ArrowRight") {
       event.preventDefault();
       active.next();
@@ -436,11 +468,11 @@
 
   window.I18N?.onChange(() => {
     for (const project of projects.values()) project.relabel();
-    if (active) document.title = `${t(active.title)} · Haoran Yang`;
+    if (active && chosen) document.title = `${t(active.title)} · Haoran Yang`;
   });
 
   const initial = parse(location.hash);
-  select(initial.id || "meeting-kms", initial);
-  if (initial.id) reveal(active, initial.results);
+  select(initial.id || "meeting-kms", initial, Boolean(initial.id));
+  if (initial.id) reveal(active, initial);
   window.I18N?.start();
 })();

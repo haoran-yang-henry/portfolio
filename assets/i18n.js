@@ -15,6 +15,38 @@
     "Kundenservice-Agent": "Customer Service Agent",
     "© 2026 Haoran Yang · Demo-Daten fiktiv oder simuliert": "© 2026 Haoran Yang · demo data fictional or simulated",
 
+    // ── home ──
+    Profil: "Profile",
+    "Projekte ansehen": "View projects",
+    "Projekte / 01—04": "Projects / 01—04",
+    "Engineering-Philosophie / 01—03": "Engineering Philosophy / 01—03",
+    "Wie ich KI-Systeme baue": "How I build AI systems",
+    Kontext: "Context",
+    "Lassen sich das nötige Wissen und die nötigen Aktionen im KI-System abbilden?":
+      "Can the required knowledge and actions be represented within the AI system?",
+    "Lassen sich Qualität, Zuverlässigkeit und Nutzen des Systems messen?":
+      "Can the system’s quality, reliability and usefulness be measured?",
+    Kosten: "Cost",
+    "Schafft die Lösung messbaren Nutzen zu tragbaren Kosten?": "Can the solution deliver measurable value at a sustainable cost?",
+
+    // ── Meeting KMS: DSR cycle ──
+    "ein Zyklus · iterativ · nach Vaishnavi & Kuechler": "one cycle · iterative · after Vaishnavi & Kuechler",
+    Problembewusstsein: "Awareness of Problem",
+    "Analyse verwandter Systeme · 10 semistrukturierte Interviews": "Analysis of related systems · 10 semi-structured interviews",
+    "7 Probleme · 3 Forschungslücken": "7 issues · 3 research gaps",
+    Lösungsvorschlag: "Suggestion",
+    "Synthese aus Theorie und Interviews": "Synthesis of theory and interviews",
+    "12 Anforderungen · 4 Designprinzipien · 8 Design-Features": "12 design requirements · 4 design principles · 8 design features",
+    Entwicklung: "Development",
+    "Full-Stack-Prototyp · React · TypeScript · Supabase Edge Functions": "Full-stack prototype · React · TypeScript · Supabase Edge Functions",
+    "Funktionsfähiges agentisches KMS": "Working agentic KMS",
+    "Within-Subject-Feldstudie · 4 Systemvarianten · UEQ · NASA-TLX": "Within-subject field study · 4 system variants · UEQ · NASA-TLX",
+    "Erklärbarkeit ↑ · Zusammenfassungsqualität ↑ · Arbeitslast ↑": "Explainability ↑ · summary quality ↑ · workload ↑",
+    "Ergebnisse ↓": "Results ↓",
+    Schlussfolgerung: "Conclusion",
+    "Analyse der Evaluation · Gioia-Methode": "Analysis of the evaluation · Gioia method",
+    "Designwissen für Forschung und Praxis": "Design knowledge for research and practice",
+
     Datenschutz: "Privacy",
     "Datenschutz · Haoran Yang": "Privacy · Haoran Yang",
     Datenschutzhinweis: "Privacy notice",

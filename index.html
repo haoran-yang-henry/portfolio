@@ -7,16 +7,17 @@
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; media-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'none'" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="robots" content="noindex" />
-  <title>Haoran Yang · Projekte</title>
+  <title>Haoran Yang · Portfolio</title>
   <meta name="description" content="Haoran Yang · KI-Projekte mit Live-Demos: Meeting KMS, Kundenservice-Agent, KGMistral, Data Storytelling × HotelPulse" />
   <link rel="preload" href="vendor/fonts/inter/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="vendor/fonts/source-serif-4/source-serif-4-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="icon" href="assets/favicon-16.png" sizes="16x16" type="image/png" />
   <link rel="icon" href="assets/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
   <!-- Link preview (LinkedIn, Slack, mail): absolute URLs of the GitHub Pages site -->
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://haoran-yang-henry.github.io/portfolio/" />
-  <meta property="og:title" content="Haoran Yang · Projekte" />
+  <meta property="og:title" content="Haoran Yang · Portfolio" />
   <meta property="og:description" content="KI-Projekte mit Live-Demos: Meeting KMS, Kundenservice-Agent, KGMistral, Data Storytelling × HotelPulse" />
   <meta property="og:image" content="https://haoran-yang-henry.github.io/portfolio/assets/og.png" />
   <meta property="og:image:width" content="1200" />
@@ -29,13 +30,11 @@
 </head>
 <body>
   <header class="top">
-    <a class="name" href="#projekte">Haoran Yang</a>
+    <a class="name" href="#start">Haoran Yang</a>
     <nav class="nav" aria-label="Seite">
       <a href="#projekte">Projekte</a>
-      <a class="gh" href="https://github.com/haoran-yang-henry" target="_blank" rel="noopener">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>
-        GitHub
-      </a>
+      <a href="#profil">Profil</a>
+      <a href="https://github.com/haoran-yang-henry" target="_blank" rel="noopener">GitHub</a>
       <span class="lang" role="group" aria-label="Sprache">
         <button type="button" data-lang="de" aria-pressed="true">DE</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
@@ -43,9 +42,33 @@
     </nav>
   </header>
 
+  <section class="hero" id="start" aria-label="Start">
+    <div class="hero-art" aria-hidden="true"><img src="assets/dots.webp" alt="" width="1672" height="941" decoding="async" /></div>
+    <div class="hero-text">
+      <p class="eyebrow">Portfolio / 2026</p>
+      <h1 class="hero-name">Haoran<br />Yang</h1>
+      <span class="hero-rule" aria-hidden="true"></span>
+      <p class="hero-tagline">Human-centered AI Engineering</p>
+      <p class="hero-focus">Agentic Systems · Knowledge · Data</p>
+      <p class="hero-degree">M.Sc. Industrial Engineering &amp; Management · KIT</p>
+      <p class="hero-actions">
+        <a class="btn btn-primary" href="#projekte">Projekte ansehen</a>
+      </p>
+    </div>
+  </section>
+
   <main>
+    <section class="philosophy" id="profil" aria-labelledby="profil-title">
+      <p class="eyebrow">Engineering-Philosophie / 01—03</p>
+      <h2 id="profil-title">Wie ich KI-Systeme baue</h2>
+      <ol class="principles">
+        <li><span class="numeral" aria-hidden="true">I.</span><h3>Kontext</h3><p>Lassen sich das nötige Wissen und die nötigen Aktionen im KI-System abbilden?</p></li>
+        <li><span class="numeral" aria-hidden="true">II.</span><h3>Performance</h3><p>Lassen sich Qualität, Zuverlässigkeit und Nutzen des Systems messen?</p></li>
+        <li><span class="numeral" aria-hidden="true">III.</span><h3>Kosten</h3><p>Schafft die Lösung messbaren Nutzen zu tragbaren Kosten?</p></li>
+      </ol>
+    </section>
     <section class="projects" id="projekte" aria-labelledby="projekte-title">
-      <h2 class="section-title" id="projekte-title">Projekte</h2>
+      <h2 class="eyebrow" id="projekte-title">Projekte / 01—04</h2>
       <div class="cards">
         <button type="button" class="card" data-project="meeting-kms">
           <span class="card-kicker">Industriepartner × KIT h-lab</span>
@@ -80,6 +103,16 @@
           <a href="https://aisel.aisnet.org/icis2026/contheme/contheme/10/" target="_blank" rel="noopener">Paper · ICIS 2026 ↗</a>
         </p>
       </div>
+      <section class="dsr" aria-labelledby="dsr-title">
+        <p class="dsr-head"><span class="eyebrow" id="dsr-title">Design Science Research</span><span class="dsr-note">ein Zyklus · iterativ · nach Vaishnavi &amp; Kuechler</span></p>
+        <ol class="dsr-flow">
+          <li><span class="dsr-no">01</span><h3>Problembewusstsein</h3><p class="dsr-do">Analyse verwandter Systeme · 10 semistrukturierte Interviews</p><p class="dsr-out">7 Probleme · 3 Forschungslücken</p></li>
+          <li><span class="dsr-no">02</span><h3>Lösungsvorschlag</h3><p class="dsr-do">Synthese aus Theorie und Interviews</p><p class="dsr-out">12 Anforderungen · 4 Designprinzipien · 8 Design-Features</p></li>
+          <li><span class="dsr-no">03</span><h3>Entwicklung</h3><p class="dsr-do">Full-Stack-Prototyp · React · TypeScript · Supabase Edge Functions</p><p class="dsr-out">Funktionsfähiges agentisches KMS</p><a class="dsr-link" href="#meeting-kms/1">Demo ↓</a></li>
+          <li><span class="dsr-no">04</span><h3>Evaluation</h3><p class="dsr-do">Within-Subject-Feldstudie · 4 Systemvarianten · UEQ · NASA-TLX</p><p class="dsr-out">Erklärbarkeit ↑ · Zusammenfassungsqualität ↑ · Arbeitslast ↑</p><a class="dsr-link" href="#meeting-kms/ergebnisse">Ergebnisse ↓</a></li>
+          <li><span class="dsr-no">05</span><h3>Schlussfolgerung</h3><p class="dsr-do">Analyse der Evaluation · Gioia-Methode</p><p class="dsr-out">Designwissen für Forschung und Praxis</p></li>
+        </ol>
+      </section>
       <div class="showcase">
         <nav class="tour" aria-label="Features">
           <ol class="features">
