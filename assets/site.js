@@ -1,21 +1,23 @@
-// Shared by every page: old project links on the start page move on to the projects page, and the
-// "Projekte" menu in the top bar (hover on desktop, the chevron button by click, touch or keyboard).
+// Every page: the "Projekte" menu in the top bar. On projects.html (a page of the site for a day)
+// it only forwards old links to the portfolio's routes.
 (() => {
-  // Links from before the projects page existed (index.html#meeting-kms/1/5 …)
-  const legacy = /^#(meeting-kms|customer-agent|kgmistral|data-storytelling)(\/|$)/;
-  if (document.documentElement.dataset.page === "home" && legacy.test(location.hash)) {
-    location.replace(`projects.html${location.hash}`);
+  const script = document.currentScript;
+  if (script?.hasAttribute("data-forward")) {
+    const old = { "meeting-kms": "meeting-kms", "customer-agent": "customer-service-agent", kgmistral: "kgmistral", "data-storytelling": "hotelpulse" };
+    const [id, ...rest] = location.hash.replace(/^#/, "").split("/");
+    location.replace(old[id] ? `./#projects/${[old[id], ...rest].join("/")}` : "./#profile");
     return;
   }
 
   function initMenu() {
     const menu = document.querySelector(".menu");
     if (!menu) return;
-    const toggle = menu.querySelector(".menu-toggle");
+    const button = menu.querySelector(".menu-button");
     const panel = menu.querySelector(".mega");
-    const hover = matchMedia("(hover: hover) and (pointer: fine)");
+    const links = () => [...panel.querySelectorAll("a")];
+    const mouse = matchMedia("(hover: hover) and (pointer: fine)");
     let closeTimer = 0;
-    let byHover = false; // opened by the mouse resting on it, not pinned by a click
+    let byHover = false; // opened by the mouse resting on it (a click pins it open)
 
     const isOpen = () => !panel.hidden;
     function open(viaHover = false) {
@@ -23,54 +25,53 @@
       if (!isOpen()) byHover = viaHover;
       panel.hidden = false;
       menu.classList.add("open");
-      toggle.setAttribute("aria-expanded", "true");
+      button.setAttribute("aria-expanded", "true");
     }
     function close(returnFocus = false) {
       clearTimeout(closeTimer);
+      if (!isOpen()) return;
       panel.hidden = true;
       menu.classList.remove("open");
-      toggle.setAttribute("aria-expanded", "false");
-      if (returnFocus) toggle.focus();
+      button.setAttribute("aria-expanded", "false");
+      if (returnFocus) button.focus();
     }
 
-    // Hover: open at once, close a moment after the pointer leaves (the way down into the panel
-    // crosses a little gap).
+    // Mouse: open on hover, close a moment after leaving (the way down into the panel crosses a gap)
     menu.addEventListener("pointerenter", (e) => {
-      if (e.pointerType === "mouse" && hover.matches) open(true);
+      if (e.pointerType === "mouse" && mouse.matches) open(true);
     });
     menu.addEventListener("pointerleave", (e) => {
-      if (e.pointerType === "mouse" && hover.matches && byHover) closeTimer = setTimeout(close, 200);
+      if (e.pointerType === "mouse" && mouse.matches && byHover) closeTimer = setTimeout(close, 220);
     });
-
-    toggle.addEventListener("click", () => {
-      if (isOpen() && byHover) byHover = false; // the hover-opened menu stays: pinned
+    // Click, tap, Enter, Space
+    button.addEventListener("click", () => {
+      if (isOpen() && byHover) byHover = false;
       else if (isOpen()) close();
       else open();
     });
-
+    // Keys: ↓ into the list, ↑/↓ through it, Escape closes and returns to the button
     menu.addEventListener("keydown", (e) => {
-      const links = [...panel.querySelectorAll("a")];
-      const i = links.indexOf(document.activeElement);
+      const items = links();
+      const i = items.indexOf(document.activeElement);
       if (e.key === "Escape" && isOpen()) {
         e.preventDefault();
         close(true);
-      } else if (e.key === "ArrowDown" && (e.target === toggle || i >= 0)) {
+      } else if (e.key === "ArrowDown") {
         e.preventDefault();
         open();
-        links[Math.min(links.length - 1, i + 1)]?.focus();
+        items[Math.min(items.length - 1, i + 1)]?.focus();
       } else if (e.key === "ArrowUp" && i >= 0) {
         e.preventDefault();
-        if (i === 0) toggle.focus();
-        else links[i - 1].focus();
+        if (i === 0) button.focus();
+        else items[i - 1].focus();
       }
     });
     menu.addEventListener("focusout", (e) => {
-      if (isOpen() && !menu.contains(e.relatedTarget) && !byHover) close();
+      if (!menu.contains(e.relatedTarget) && !byHover) close();
     });
     document.addEventListener("click", (e) => {
-      if (isOpen() && !menu.contains(e.target)) close();
+      if (!menu.contains(e.target)) close();
     });
-    // a project on the same page: the menu gets out of the way
     panel.addEventListener("click", (e) => {
       if (e.target.closest("a")) close();
     });

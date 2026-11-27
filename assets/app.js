@@ -1,11 +1,12 @@
-// The projects page: four case studies, one after another. Every demo is a DOM recording (rrweb) of its live run
-// (scripts/record-demo.mjs). The page plays it like a video with chapters:
+// The portfolio as one page with routes: #profile (default) and #projects/<slug>, one view at a time.
+// Every demo is a DOM recording (rrweb) of its live run (scripts/record-demo.mjs), played like a
+// video with chapters:
 //   "Automatisch abspielen" – everything, then from the start again
 //   a feature (scene)       – that feature in a loop
 //   a step                  – that step in a loop
 // A click on the screen (or Space) pauses. ←/→ loop the previous/next step.
-// A demo loads when it comes near the screen and only plays while it is on screen.
-// Routes: #project, #project/scene, #project/scene/step, #project/ergebnisse.
+// A demo plays only while its project is open and the demo is on screen; leaving a project stops it.
+// Routes: #profile, #projects/<slug>[/<scene>[/<step>]], #projects/meeting-kms/ergebnisse.
 (() => {
   const LOOP_REST_MS = 1400; // the end state stays this long before a loop starts again
   const siteBase = new URL(".", location.href).href;
@@ -17,18 +18,17 @@
   };
   /** German source text → current language (assets/i18n.js). */
   const t = (de) => (window.I18N ? window.I18N.t(de) : de);
-  // Scrolling through the page leaves the URL alone; once a project is chosen (link, or a click or
-  // key in a project) the URL follows what plays.
-  let chosen = false;
-  let active = null; // the project on screen or last chosen: keys, title and URL follow it
+  let active = null; // the open project
+  /** The open project's URL follows what plays (feature, step), without new history entries. */
   const setRoute = (value) => {
-    if (!chosen || active?.id !== value.split("/")[0]) return; // demos starting nearby stay quiet
+    if (!active || value.split("/")[1] !== active.id) return;
     const next = `#${value}`;
     if (location.hash !== next) history.replaceState(null, "", next);
   };
 
   function createProject(article) {
-    const id = article.id;
+    const id = article.dataset.slug;
+    const base = `projects/${id}`;
     const title = article.querySelector("h1").textContent;
     const replayUrl = article.dataset.replay;
     const showcase = article.querySelector(".showcase");
@@ -217,7 +217,7 @@
       state.raf = requestAnimationFrame(tick);
     }
 
-    function start(kind, range, from = range.start, route = id) {
+    function start(kind, range, from = range.start, route = base) {
       stopTimers();
       Object.assign(state, { kind, range, paused: false });
       state.replayer.play(from);
@@ -237,11 +237,11 @@
     }
     async function playScene(scene) {
       await load();
-      start("scene", sceneRange(scene), undefined, `${id}/${scene}`);
+      start("scene", sceneRange(scene), undefined, `${base}/${scene}`);
     }
     async function playStep(scene, step) {
       await load();
-      start("step", stepRange(scene, step), undefined, `${id}/${scene}/${step}`);
+      start("step", stepRange(scene, step), undefined, `${base}/${scene}/${step}`);
     }
 
     function togglePause() {
@@ -361,10 +361,11 @@
           if (state.paused) togglePause();
         }
       },
-      /** Start once (everything), or play what a route asks for. */
+      /** Start (everything), or play what a route asks for; already playing: keep going. */
       async begin(route = {}) {
         if (state.range && !route.scene) return;
         await load();
+        if (article.hidden) return; // left again while loading
         if (route.scene && route.step && marks("step").some((m) => m.scene === route.scene && m.step === route.step)) {
           playStep(route.scene, route.step);
         } else if (route.scene && marks("scene").some((m) => m.scene === route.scene)) {
@@ -373,88 +374,143 @@
           start("all", allRange(), 0);
         }
       },
+      /** Leaving the project: stop playback and timers; the next visit starts from the beginning. */
+      end() {
+        stopTimers();
+        state.replayer?.pause();
+        Object.assign(state, { range: null, paused: false, pausedByPage: false, kind: "all" });
+        if (document.fullscreenElement === showcase) document.exitFullscreen();
+      },
     };
   }
 
-  // ── Page ──────────────────────────────────────────────────────────────
+  // ── Page: routes ──────────────────────────────────────────────────────
   const projects = new Map();
-  for (const article of document.querySelectorAll(".project")) projects.set(article.id, createProject(article));
-  const ofShowcase = (el) => projects.get(el.closest(".project").id);
+  for (const article of document.querySelectorAll(".project")) projects.set(article.dataset.slug, createProject(article));
+  const profileView = document.querySelector('[data-view="profile"]');
+  const projectView = document.querySelector('[data-view="project"]');
+  const profileLinks = document.querySelectorAll('.top a[href="#profile"]');
+  const menuButton = document.querySelector(".menu-button");
+  const menuLinks = document.querySelectorAll(".mega a[data-slug]");
 
-  const parse = (hash) => {
-    const [id, scene, step] = hash.replace(/^#/, "").split("/");
-    if (scene === "ergebnisse") return { id: projects.has(id) ? id : null, results: true, scene: 0, step: 0 };
-    return { id: projects.has(id) ? id : null, scene: Number(scene) || 0, step: Number(step) || 0 };
-  };
+  // Links from earlier versions of the site
+  const OLD_PROJECTS = { "meeting-kms": "meeting-kms", "customer-agent": "customer-service-agent", kgmistral: "kgmistral", "data-storytelling": "hotelpulse" };
+  const PROFILE_SECTIONS = { start: null, profil: "philosophy", projekte: "selected-projects", philosophy: "philosophy", "selected-projects": "selected-projects" };
 
+  function projectRoute(slug, [scene, step] = []) {
+    if (scene === "ergebnisse") return { view: slug, results: true };
+    return { view: slug, scene: Number(scene) || 0, step: Number(step) || 0 };
+  }
+  function parse(hash) {
+    const [first, ...rest] = hash.replace(/^#/, "").split("/");
+    if (first === "projects" && projects.has(rest[0])) return projectRoute(rest[0], rest.slice(1));
+    if (OLD_PROJECTS[first]) return projectRoute(OLD_PROJECTS[first], rest);
+    return { view: "profile", section: PROFILE_SECTIONS[first] ?? null };
+  }
+  function format(route) {
+    if (route.view === "profile") return "#profile";
+    if (route.results) return `#projects/${route.view}/ergebnisse`;
+    return `#projects/${route.view}` + (route.scene ? `/${route.scene}` + (route.step ? `/${route.step}` : "") : "");
+  }
+
+  const PAGE_TITLE = "Haoran Yang · Portfolio";
   const retitle = () => {
-    if (active && chosen) document.title = `${t(active.title)} · Haoran Yang`;
+    document.title = active ? `${t(active.title)} · Haoran Yang` : t(PAGE_TITLE);
   };
-  function select(id, route = {}) {
-    active = projects.get(id);
-    chosen = true;
+
+  let current = null; // "profile" or a project's slug
+  let profileY = 0; // where the profile was left, for coming back with the browser's back button
+  let byLink = false; // the route change comes from a click on a link (not back/forward)
+
+  function show(route) {
+    const previous = current;
+    current = route.view;
+    const onProfile = current === "profile";
+    if (previous === "profile" && !onProfile) profileY = scrollY;
+
+    profileView.hidden = !onProfile;
+    projectView.hidden = onProfile;
+    for (const project of projects.values()) {
+      const open = project.id === current;
+      if (!open && !project.article.hidden) project.end();
+      project.article.hidden = !open;
+    }
+    active = onProfile ? null : projects.get(current);
+
+    profileLinks.forEach((a) => (onProfile ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+    menuButton?.classList.toggle("is-current", !onProfile);
+    menuLinks.forEach((a) => (a.dataset.slug === current ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
     retitle();
-    active.begin(route).then(updateVisibility);
-  }
-  /** Bring the chosen project (its demo for a feature, or its results) below the sticky header. */
-  function reveal(project, route = {}) {
-    const article = project.article;
-    const target = (route.results && article.querySelector(".results")) || (route.scene && project.showcase) || article;
-    requestAnimationFrame(() => target.scrollIntoView({ behavior: "smooth", block: "start" }));
+
+    // Where to look: a part of the page the route names, else the top (or, back on the profile,
+    // where it was left)
+    const instant = { behavior: "instant" };
+    if (onProfile) {
+      const section = route.section && document.getElementById(route.section);
+      if (section) requestAnimationFrame(() => section.scrollIntoView({ behavior: previous === "profile" ? "smooth" : "instant", block: "start" }));
+      else if (previous !== "profile") scrollTo({ top: byLink ? 0 : profileY, ...instant });
+      else if (byLink) scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      const part = (route.results && active.article.querySelector(".results")) || (route.scene && active.showcase);
+      if (part) requestAnimationFrame(() => part.scrollIntoView({ behavior: previous === current ? "smooth" : "instant", block: "start" }));
+      else if (previous !== current) scrollTo({ top: 0, ...instant });
+      else if (byLink) scrollTo({ top: 0, behavior: "smooth" });
+      active.begin(route).then(updateVisibility);
+    }
+    byLink = false;
   }
 
-  // A demo loads when it comes near and plays only while a quarter of it is on screen (and the
-  // tab is visible), so only the one being looked at runs.
+  function route() {
+    const r = parse(location.hash);
+    // the canonical address for old links, sections and the bare site: replaced, no extra history entry
+    if (location.hash !== format(r)) history.replaceState(null, "", format(r));
+    show(r);
+  }
+
+  // The demo plays only while a quarter of it is on screen and the tab is visible.
   const onScreen = new Set();
   function updateVisibility() {
-    for (const project of projects.values()) project.visibility(document.hidden || !onScreen.has(project.showcase));
+    if (active) active.visibility(document.hidden || !onScreen.has(active.showcase));
   }
-  const near = new IntersectionObserver(
-    (entries) => entries.forEach((e) => e.isIntersecting && ofShowcase(e.target).begin().then(updateVisibility)),
-    { rootMargin: "600px 0px" },
-  );
   const seen = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
-        if (e.isIntersecting) {
-          onScreen.add(e.target);
-          active = ofShowcase(e.target);
-          retitle();
-        } else onScreen.delete(e.target);
+        if (e.isIntersecting) onScreen.add(e.target);
+        else onScreen.delete(e.target);
       }
       updateVisibility();
     },
     { threshold: 0.25 },
   );
-  for (const project of projects.values()) {
-    near.observe(project.showcase);
-    seen.observe(project.showcase);
-  }
+  for (const project of projects.values()) seen.observe(project.showcase);
 
-  window.addEventListener("hashchange", () => {
-    const route = parse(location.hash);
-    if (!route.id) return;
-    select(route.id, route);
-    reveal(active, route);
-  });
+  history.scrollRestoration = "manual";
+  window.addEventListener("hashchange", route);
   document.addEventListener("visibilitychange", updateVisibility);
-  const choose = (project) => {
-    if (!project) return;
-    active = project;
-    chosen = true;
-    retitle();
-  };
   document.addEventListener("click", (event) => {
-    const article = event.target.closest?.(".project");
-    if (article) choose(projects.get(article.id));
-  }, true);
+    const link = event.target.closest?.('a[href^="#"]');
+    if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey) return;
+    const href = link.getAttribute("href");
+    // "Projekte ansehen": down to the project list, the URL stays
+    if (link.hasAttribute("data-scroll")) {
+      event.preventDefault();
+      document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      return;
+    }
+    byLink = true;
+    // the same address again (no hashchange): back to the top of the view
+    if (href === location.hash) {
+      event.preventDefault();
+      byLink = false;
+      scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
   document.addEventListener("keydown", (event) => {
     if (!active || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target;
     if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return;
     if (target.closest?.(".menu")) return; // the projects menu has its own keys
-    if (!onScreen.has(active.showcase)) return; // Space scrolls the page while no demo is in view
-    if (["ArrowRight", "ArrowLeft"].includes(event.key) || event.code === "Space") choose(active);
+    if (!onScreen.has(active.showcase)) return; // Space scrolls the page while the demo is not in view
     if (event.key === "ArrowRight") {
       event.preventDefault();
       active.next();
@@ -473,10 +529,6 @@
     retitle();
   });
 
-  const initial = parse(location.hash);
-  if (initial.id) {
-    select(initial.id, initial);
-    reveal(active, initial);
-  }
+  route();
   window.I18N?.start();
 })();

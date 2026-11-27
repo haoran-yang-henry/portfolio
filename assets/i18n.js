@@ -11,23 +11,14 @@
     Seite: "Site",
     Sprache: "Language",
     Projekte: "Projects",
+    Profil: "Profile",
     Eigenprojekt: "Personal project",
     "Kundenservice-Agent": "Customer Service Agent",
     "© 2026 Haoran Yang · Demo-Daten fiktiv oder simuliert": "© 2026 Haoran Yang · demo data fictional or simulated",
 
-    // ── home ──
-    Start: "Home",
-    Projektmenü: "Projects menu",
-    "Alle Projekte ansehen →": "Explore all projects →",
-    "Projekt ansehen →": "View project →",
-    "Ausgewählte Projekte": "Selected Projects",
-    "Mein Ansatz im AI Engineering": "My Approach to AI Engineering",
-    "Von technischer Machbarkeit zu messbarem Geschäftswert.": "From technical feasibility to measurable business value.",
-    "Projekte · Haoran Yang": "Projects · Haoran Yang",
-    "Vier Projekte, jeweils mit Live-Demo": "Four projects, each with a live demo",
+    // ── profile ──
     "Projekte ansehen": "View projects",
-    "Projekte / 01—04": "Projects / 01—04",
-    "Engineering-Philosophie / 01—03": "Engineering Philosophy / 01—03",
+    "Wie ich KI-Systeme baue": "How I build AI systems",
     Kontext: "Context",
     "Lassen sich das nötige Wissen und die nötigen Aktionen im KI-System abbilden?":
       "Can the required knowledge and actions be represented within the AI system?",
@@ -35,6 +26,18 @@
       "Can the system’s quality, reliability and usefulness be measured?",
     Kosten: "Cost",
     "Schafft die Lösung messbaren Nutzen zu tragbaren Kosten?": "Can the solution deliver measurable value at a sustainable cost?",
+    "Ausgewählte Projekte": "Selected Projects",
+    "Projekt ansehen →": "Explore project →",
+    // one-line descriptions: profile list and projects menu
+    "Agentisches Wissensmanagement für Remote-Meetings.": "Agentic knowledge management for remote meetings.",
+    "KI-gestützter Kundenservice mit belegbaren Antworten, Sicherheitsmechanismen und Übergabe an Menschen.":
+      "AI-powered customer service with grounded answers, safety controls and human handoff.",
+    "GraphRAG zur Erweiterung von Sprachmodellen durch Wissensgraphen.": "GraphRAG for knowledge graph-enhanced language models.",
+    "Von der Data-Storytelling-Forschung zur Datenplattform mit faktengeprüften KI-Erklärungen.":
+      "From data storytelling research to a data platform with fact-checked AI insights.",
+    // end of a project
+    "← Vorheriges Projekt": "← Previous project",
+    "Nächstes Projekt →": "Next project →",
 
     // ── Meeting KMS: DSR cycle ──
     "ein Zyklus · iterativ · nach Vaishnavi & Kuechler": "one cycle · iterative · after Vaishnavi & Kuechler",
