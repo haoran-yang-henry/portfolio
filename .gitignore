@@ -3,3 +3,13 @@ __pycache__/
 .DS_Store
 node_modules/
 *.log
+
+# build-only (kept locally, not served)
+BUILD.md
+scripts/
+demos-src/
+assets/owl-lines.svg
+assets/owl-silhouette.svg
+assets/icon-512.png
+vendor/fonts/cinzel/
+vendor/fonts/cormorant-garamond/

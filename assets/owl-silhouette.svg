@@ -1,4 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <!-- Owl of Athens, own drawing: silhouette of the owl (body of the chrome icon). Source for scripts/make-icons.mjs. --><g transform="translate(256 262) scale(0.86) translate(-245 -272)">
-<g fill="#fff" stroke="#fff" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"><path d="M208 196 C172 250 138 330 108 418 L150 414 C204 412 262 406 306 392 C364 360 396 292 392 204"/><path d="M206 166 C206 112 250 84 300 84 C350 84 396 112 396 166 C396 214 356 238 300 238 C244 238 206 214 206 166 Z"/></g>
-<g fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"><path d="M118 414 L104 444 M136 414 L128 446 M154 414 L152 444"/><path d="M266 400 L264 440 M300 390 L300 440"/><path d="M248 452 L264 440 L280 452 M264 440 L264 456"/><path d="M284 452 L300 440 L316 452 M300 440 L300 456"/></g></g></svg>
