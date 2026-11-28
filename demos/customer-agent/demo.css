@@ -339,7 +339,12 @@ body.hood-open .hood { opacity: 1; transform: none; }
 .path-case b { font-size: 11px; }
 .path-case.cur { color: #fff; border-color: var(--c-langgraph); background: var(--c-langgraph); }
 .path-case.done { color: var(--text); border-color: color-mix(in srgb, var(--c-langgraph) 45%, var(--surface)); }
-.path-msg { min-height: 19px; margin: -2px 0 0; font-size: 12.5px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.path-msg { display: flex; flex-direction: column; justify-content: center; min-height: 48px; margin: -2px 0 -4px; font-size: 12.5px; line-height: 1.35; color: var(--text); }
+.path-msg span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.path-msg .ctx { font-size: 11.5px; color: var(--muted); }
+.path-msg .src { font-size: 10.5px; color: var(--muted); font-style: italic; }
+.graph .edge-label.side { paint-order: stroke; stroke: var(--surface); stroke-width: 4px; stroke-linejoin: round; transition: fill 0.3s; }
+.graph .edge-label.side.on { fill: var(--c-langgraph); font-weight: 700; }
 .graph .trail.instant { transition: none; }
 
 /* PostgreSQL: the query left, what it returns right */

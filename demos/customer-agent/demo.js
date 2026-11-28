@@ -77,7 +77,7 @@ const director = createDirector({
         { key: "api", title: "FastAPI: Anfrage und Stream", text: "POST /v1/chat/stream · Server-Sent Events" },
         { key: "pydantic", title: "Pydantic: geprüfte Ausgabe", text: "Router-JSON → RoutingResult" },
         { key: "input", title: "LangChain-Middleware vor dem Modell", text: "drei Nachrichten · drei Wege" },
-        { key: "graph", title: "LangGraph: Wege durch den Graphen", text: "fünf Gespräche · ein Graph ohne Zyklen" },
+        { key: "graph", title: "LangGraph: Wege durch den Graphen", text: "sechs Wege · ein Graph ohne Zyklen" },
         { key: "postgres", title: "PostgreSQL: Abfrage mit Kunden-ID", text: "eigene und fremde Bestellung" },
         { key: "output", title: "LangChain-Middleware nach dem Modell", text: "7 Prüfungen vor dem Senden" },
         { key: "langfuse", title: "Langfuse: Traces und Prompts", text: "Trace je Runde · Prompt-Versionen" },

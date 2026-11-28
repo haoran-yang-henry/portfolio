@@ -47,7 +47,7 @@ const STACK = [
 const VIEWS = {
   api: { lib: "fastapi", title: "API und Streaming", sub: "Eine Anfrage, Antwort als Server-Sent Events", stack: ["python", "fastapi", "pydantic"] },
   pydantic: { lib: "pydantic", title: "Strukturierte Ausgabe", sub: "Zwei Quellen → ein geprüftes Objekt", stack: ["pydantic"] },
-  graph: { lib: "langgraph", title: "Orchestrierung", sub: "Ein Graph · fünf Gespräche · Code wählt den Weg", stack: ["langgraph", "postgres"] },
+  graph: { lib: "langgraph", title: "Orchestrierung", sub: "Ein Graph · sechs Wege · Code wählt den Weg", stack: ["langgraph", "postgres"] },
   postgres: { lib: "postgres", title: "Daten in PostgreSQL", sub: "Kunden-ID aus dem Token steht in der Abfrage", stack: ["postgres"] },
   input: { lib: "langchain", title: "Eingangsprüfung", sub: "Drei Nachrichten · drei Wege vor dem Modell", stack: ["langchain"] },
   output: { lib: "langchain", title: "Output-Guardrails", sub: "Antwort geprüft vor dem Senden", stack: ["langchain", "fastapi", "postgres"] },
@@ -460,10 +460,23 @@ function viewGraph() {
   const chips = h("div", "path-cases", el);
   const chipEls = paths.map((p) => {
     const c = h("span", "path-case", chips);
-    h("b", "", c, p.case);
-    h("span", "", c, PATH_LABELS[p.case] ?? fail(`no label for ${p.case}`));
+    h("b", "", c, p.followUp ? "2. Runde" : p.case);
+    h("span", "", c, p.followUp ? `Nachfrage zu ${p.case}` : (PATH_LABELS[p.case] ?? fail(`no label for ${p.case}`)));
     return c;
   });
+  /** The message of a path; a follow-up shows the turn before it as context. */
+  function showMessage(p) {
+    msg.replaceChildren();
+    if (p.followUp) {
+      const before = h("span", "ctx", msg);
+      before.textContent = `vorher: „${p.context.message}“ → „${p.context.reply.slice(0, 48)}…“`;
+      const now = h("span", "", msg);
+      now.textContent = `jetzt: „${p.message}“`;
+      h("span", "src", msg, `Unit-Test ${p.source} · Router gescriptet`);
+    } else {
+      h("span", "", msg, `„${p.message}“`);
+    }
+  }
   const msg = h("p", "path-msg", el);
   const figure = h("div", "graph-wrap", el);
   const root = svg("svg", { class: "graph", viewBox: "0 0 754 318", role: "img", "aria-label": "Turn-Graph aus turn_graph.py" }, figure);
@@ -478,6 +491,10 @@ function viewGraph() {
   const trails = {};
   const edgeLayer = svg("g", {}, root);
   const trailLayer = svg("g", {}, root);
+  if (!edges.some((e) => e.source === "order_guidance" && e.target === "knowledge" && e.conditional)) fail("no order_guidance → knowledge edge");
+  const og = LAYOUT.order_guidance;
+  const given = svg("text", { x: centre(og) + 7, y: og.y + NODE_H / 2 + 15, class: "edge-label side" }, root);
+  given.textContent = "Hinweis bereits gegeben";
   for (const e of edges) {
     const key = `${e.source}>${e.target}`;
     const d = edgePath(e.source, e.target);
@@ -529,7 +546,8 @@ function viewGraph() {
     el,
     reset() {
       clear();
-      msg.textContent = "";
+      msg.replaceChildren();
+      given.classList.remove("on");
       for (const c of chipEls) c.classList.remove("cur", "done");
     },
     async play(ctx) {
@@ -537,7 +555,8 @@ function viewGraph() {
       for (const [k, p] of paths.entries()) {
         clear();
         chipEls.forEach((c, i) => c.classList.toggle("cur", i === k));
-        msg.textContent = `„${p.message}“`;
+        showMessage(p);
+        given.classList.toggle("on", Boolean(p.followUp));
         nodeEls[p.path[0]].classList.add("hit");
         for (let i = 1; i < p.path.length; i++) {
           const key = `${p.path[i - 1]}>${p.path[i]}`;
@@ -547,8 +566,9 @@ function viewGraph() {
           base[key].setAttribute("marker-end", "url(#ah-hit)");
           nodeEls[p.path[i]].classList.add("hit");
         }
-        ctx.note(`${p.case}: ${p.path.filter((n) => !n.startsWith("__")).join(" → ")}`);
-        await ctx.wait(1500);
+        const route = p.path.filter((n) => !n.startsWith("__")).join(" → ");
+        ctx.note(p.followUp ? "Hinweis bereits gegeben → knowledge beantwortet die Nachfrage" : `${p.case}: ${route}`);
+        await ctx.wait(p.followUp ? 2600 : 1500);
         chipEls[k].classList.remove("cur");
         chipEls[k].classList.add("done");
       }

@@ -148,6 +148,25 @@ export const TECH = {
       ]
     },
     {
+      "case": "T-003",
+      "followUp": true,
+      "source": "test_orchestrator.py",
+      "context": {
+        "message": "Kann ich den Laptop aus NE-100198 noch zurückgeben?",
+        "reply": "Die 30-tägige Rückgabefrist für Ihre Bestellung NE-100198 ist am 9. September 2026 abgelaufen. Ist der Artikel defekt, gilt die gesetzliche Gewährleistung von 2 Jahren ab Zustellung: Kundenkonto → „Meine Bestellungen“ → „Problem melden“: https://www.nordelektro.example/konto/bestellungen."
+      },
+      "message": "Wie kann ich das zurücksenden?",
+      "path": [
+        "__start__",
+        "gate",
+        "decide",
+        "order_guidance",
+        "knowledge",
+        "finish",
+        "__end__"
+      ]
+    },
+    {
       "case": "M-012",
       "message": "Ja",
       "path": [
