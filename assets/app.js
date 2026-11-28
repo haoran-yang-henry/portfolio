@@ -331,11 +331,13 @@
     });
     screen.addEventListener("click", togglePause);
 
-    // "Im Demo →" in the results below the demo: play that feature and bring the stage into view
+    // "Im Demo →" in the results below the demo: play that feature (or one step of it) and bring
+    // the stage into view
     article.querySelectorAll(".to-demo[data-scene]").forEach((b) =>
       b.addEventListener("click", async () => {
         await load();
-        playScene(Number(b.dataset.scene));
+        if (b.dataset.step) playStep(Number(b.dataset.scene), Number(b.dataset.step));
+        else playScene(Number(b.dataset.scene));
         showcase.scrollIntoView({ behavior: "smooth", block: "start" });
       }),
     );
@@ -505,11 +507,35 @@
       scrollTo({ top: 0, behavior: "smooth" });
     }
   });
+  // Tabs (UML diagrams of the customer agent): click or ←/→/Home/End; the hash is left alone.
+  for (const list of document.querySelectorAll('[role="tablist"]')) {
+    const tabs = [...list.querySelectorAll('[role="tab"]')];
+    const select = (tab, focus) => {
+      for (const t of tabs) {
+        const on = t === tab;
+        t.setAttribute("aria-selected", String(on));
+        t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      }
+      if (focus) tab.focus();
+    };
+    tabs.forEach((tab) => tab.addEventListener("click", () => select(tab, false)));
+    list.addEventListener("keydown", (event) => {
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      const next = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      select(tabs[(next + tabs.length) % tabs.length], true);
+    });
+  }
+
   document.addEventListener("keydown", (event) => {
     if (!active || event.altKey || event.ctrlKey || event.metaKey) return;
     const target = event.target;
     if (target instanceof HTMLInputElement || target instanceof HTMLTextAreaElement || target instanceof HTMLSelectElement) return;
     if (target.closest?.(".menu")) return; // the projects menu has its own keys
+    if (target.closest?.('[role="tablist"]')) return; // tabs use the arrow keys themselves
     if (!onScreen.has(active.showcase)) return; // Space scrolls the page while the demo is not in view
     if (event.key === "ArrowRight") {
       event.preventDefault();

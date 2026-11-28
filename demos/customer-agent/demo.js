@@ -60,7 +60,8 @@ const director = createDirector({
       steps: [
         { key: "own", title: "Rückgabe eigener Bestellung", text: "Anna, angemeldet · Laptop zurückgeben?" },
         { key: "ask-first", title: "Defekt: erst nachfragen", text: "Laptop defekt" },
-        { key: "handoff", title: "Ticket an das Service-Team", text: "Anna bestätigt" },
+        { key: "follow-up", title: "Zwischenfrage beantwortet", text: "Wie zurücksenden? · Rückfrage bleibt offen" },
+        { key: "handoff", title: "Ticket für das Serviceteam", text: "Anna bestätigt" },
       ],
       run: sceneOwnOrder,
     },
@@ -179,6 +180,11 @@ async function ask(ctx, text) {
   ctx.hideCursor();
   await ctx.waitFor(() => document.querySelectorAll("#messages .message.assistant .meta .badge").length > before, 20000);
   await ctx.wait(400);
+  // The app scrolls the answer into view on its final event, often within rrweb's scroll sampling
+  // window after the last delta, so the replay would stop short of the meta row. Settle it here.
+  const list = document.getElementById("messages");
+  list.scrollTop = list.scrollHeight;
+  await ctx.wait(150);
   const last = answers()[answers().length - 1];
   return last;
 }
@@ -221,6 +227,12 @@ async function sceneOwnOrder(ctx) {
   ctx.note(`Zustand: Rückfrage offen · ${TECH.flow.afterM010}`);
   ctx.highlight(last);
   await ctx.hold(6000);
+
+  ctx.step("follow-up");
+  last = await ask(ctx, message("M-011"));
+  ctx.note(`Zustand: Rückfrage weiter offen · ${TECH.flow.afterM011}`);
+  ctx.highlight(last);
+  await ctx.hold(6500);
 
   ctx.step("handoff");
   last = await ask(ctx, message("M-012"));

@@ -73,6 +73,23 @@ export const DATA = {
       "reasons": []
     },
     {
+      "id": "M-011",
+      "run": "rebuild-p3-core",
+      "customer": "C-1001",
+      "message": "Wie kann ich das zurücksenden?",
+      "response": {
+        "answer": "Sie melden den Defekt im Kundenkonto unter „Meine Bestellungen“ → „Problem melden“ oder über den Kundenservice. Die Rücksendung defekter Ware ist für Sie kostenlos. Ein Retourenlabel erstellen Sie in Ihrem Kundenkonto unter „Meine Bestellungen“. Das Paket geben Sie innerhalb von 14 Tagen nach der Anmeldung ab. Bitte senden Sie den Artikel vollständig und möglichst in der Originalverpackung zurück.\n\nSoll ich Ihre Defektmeldung zu NE-100198 an unser Service-Team weitergeben?",
+        "behavior": "answer",
+        "intent": "RETURN_REQUEST",
+        "sources": [
+          "policy-warranty",
+          "policy-returns-v5"
+        ]
+      },
+      "tool_calls": [],
+      "reasons": []
+    },
+    {
       "id": "M-012",
       "run": "rebuild-p3-core",
       "customer": "C-1001",
