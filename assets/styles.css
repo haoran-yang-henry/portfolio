@@ -142,14 +142,17 @@ html[lang="en"] .dp h4 { margin-bottom: 14px; }
   height: auto;
   transform: translateY(-50%);
   opacity: 0.9;
-  -webkit-mask-image: linear-gradient(90deg, transparent 22%, #000 46%);
-  mask-image: linear-gradient(90deg, transparent 22%, #000 46%);
+  -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 54%);
+  mask-image: linear-gradient(90deg, transparent 30%, #000 54%);
 }
-.hero-text { position: relative; max-width: 640px; }
-.hero-name { margin: 26px 0 0; font: 400 clamp(58px, 7vw, 118px)/0.98 "Source Serif 4", Georgia, serif; letter-spacing: -0.012em; }
-.hero-rule { display: block; width: 76px; height: 2px; margin: 34px 0 26px; background: var(--accent); }
+.hero-text { position: relative; max-width: 660px; }
+.hero-name { margin: 22px 0 0; font: 400 clamp(46px, 4.8vw, 80px)/1.02 "Source Serif 4", Georgia, serif; letter-spacing: -0.012em; }
+.hero-rule { display: block; width: 76px; height: 2px; margin: 28px 0 22px; background: var(--accent); }
 .hero-tagline { margin: 0; font: italic 400 clamp(23px, 2vw, 31px)/1.25 "Source Serif 4", Georgia, serif; }
-.hero-focus { margin: 14px 0 0; font-size: 16px; }
+.hero-intro { margin-top: 20px; }
+.hero-intro p { margin: 0; max-width: 34em; font-size: clamp(17px, 1.3vw, 19.5px); line-height: 1.55; color: color-mix(in srgb, var(--fg) 86%, var(--bg)); }
+.hero-intro p + p { margin-top: 10px; }
+.hero-focus { margin: 22px 0 0; font-size: 15px; }
 .hero-degree { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 0; }
 .btn { display: inline-flex; align-items: center; justify-content: center; min-width: 136px; height: 44px; padding: 0 24px; font-size: 14.5px; font-weight: 500; color: var(--accent); text-decoration: none; border: 1px solid var(--accent); border-radius: 2px; transition: background 0.15s; }
@@ -164,27 +167,41 @@ html[lang="en"] .dp h4 { margin-bottom: 14px; }
 /* Profile sections: heading, then content; whitespace and a thin line between them */
 .wrap { max-width: var(--page-w); margin: 0 auto; padding: 0 32px; }
 .psection { padding: 96px 0; border-top: 1px solid var(--line); scroll-margin-top: var(--nav-h); }
-.psection h2 { margin: 0 0 48px; font-size: clamp(26px, 2.2vw, 34px); font-weight: 650; letter-spacing: -0.02em; }
+.psection h2 { margin: 0 0 32px; font-size: clamp(22px, 1.8vw, 28px); font-weight: 650; letter-spacing: -0.02em; }
+/* the second screen: how I build (left), the four projects (right) */
+.overview { display: grid; grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); gap: 64px; align-content: center; min-height: calc(100svh - var(--nav-h)); padding: 56px 0; }
+.overview > div { scroll-margin-top: calc(var(--nav-h) + 56px); }
+.overview h2 { font-size: clamp(22px, 1.6vw, 26px); white-space: nowrap; }
+/* a short laptop screen (e.g. 1366×657): tighter rows, the whole row is the link anyway */
+@media (min-width: 1101px) and (max-height: 760px) {
+  .overview { padding: 28px 0; }
+  .overview h2 { margin-bottom: 22px; }
+  .plist > li + li { margin-top: 12px; padding-top: 12px; }
+  .prow-more { display: none; }
+  .principles { gap: 22px; }
+}
 
-/* Engineering philosophy: three open columns, Roman numerals in the serif */
-.principles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px; margin: 0; padding: 0; list-style: none; }
-.numeral { display: block; font: 400 34px/1 "Source Serif 4", Georgia, serif; color: var(--accent); }
-.principles h3 { margin: 24px 0 8px; font-size: 18px; font-weight: 650; letter-spacing: -0.01em; }
-.principles p { margin: 0; max-width: 34ch; font-size: 16px; line-height: 1.55; color: color-mix(in srgb, var(--fg) 82%, var(--bg)); }
+/* How I build: three questions one below the other, Roman numerals in the serif beside them */
+.principles { display: grid; gap: 30px; margin: 0; padding: 0; list-style: none; }
+.principles li { display: grid; grid-template-columns: 56px minmax(0, 1fr); }
+.numeral { grid-row: 1 / span 2; font: 400 30px/1 "Source Serif 4", Georgia, serif; color: var(--accent); }
+.principles h3 { margin: 2px 0 6px; font-size: 17px; font-weight: 650; letter-spacing: -0.01em; }
+.principles p { grid-column: 2; margin: 0; max-width: 36ch; font-size: 15.5px; line-height: 1.55; color: color-mix(in srgb, var(--fg) 82%, var(--bg)); }
 
-/* Selected projects: one row each, screenshot left (55 %), text right */
+/* Selected projects: one row each, screenshot left, text right; the screenshots shrink with a
+   short screen so all four fit beside the approach */
 .plist { margin: 0; padding: 0; list-style: none; }
-.plist > li + li { margin-top: 64px; padding-top: 64px; border-top: 1px solid var(--line); }
-.prow { display: grid; grid-template-columns: minmax(0, 55fr) minmax(0, 45fr); gap: 56px; align-items: center; color: inherit; text-decoration: none; }
-.prow-shot { display: block; overflow: hidden; aspect-ratio: 16 / 9; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+.plist > li + li { margin-top: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.prow { --thumb: clamp(160px, calc((100svh - var(--nav-h) - 300px) / 4 * 1.78), 240px); display: grid; grid-template-columns: var(--thumb) minmax(0, 1fr); gap: 28px; align-items: center; color: inherit; text-decoration: none; }
+.prow-shot { display: block; overflow: hidden; aspect-ratio: 16 / 9; background: var(--card); border: 1px solid var(--line); border-radius: 6px; }
 .prow-shot img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s ease; }
 .prow:hover .prow-shot img { transform: scale(1.02); }
 .prow-text { display: flex; flex-direction: column; align-items: flex-start; }
-.prow-no { font: 500 13px "Source Code Pro", ui-monospace, monospace; color: var(--accent); }
-.prow-title { margin-top: 12px; font-size: clamp(24px, 2.2vw, 32px); font-weight: 650; letter-spacing: -0.02em; line-height: 1.2; transition: color 0.15s; }
+.prow-no { font: 500 12px "Source Code Pro", ui-monospace, monospace; color: var(--accent); }
+.prow-title { margin-top: 4px; font-size: 19px; font-weight: 650; letter-spacing: -0.015em; line-height: 1.25; transition: color 0.15s; }
 .prow:hover .prow-title { color: var(--accent); }
-.prow-desc { margin-top: 12px; max-width: 42ch; font-size: 16.5px; line-height: 1.55; color: var(--muted); }
-.prow-more { margin-top: 22px; font-size: 14.5px; font-weight: 550; color: var(--accent); }
+.prow-desc { margin-top: 4px; max-width: 52ch; font-size: 14.5px; line-height: 1.5; color: var(--muted); }
+.prow-more { margin-top: 8px; font-size: 13.5px; font-weight: 550; color: var(--accent); }
 
 /* Project view: number in mono before the kicker; previous / next at the end */
 .pno { margin-right: 10px; font: 500 12.5px "Source Code Pro", ui-monospace, monospace; color: var(--accent); }
@@ -378,16 +395,18 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
   .dsr-flow li { padding: 12px 13px 13px; }
   .dsr-flow li + li::before { left: -17px; }
 }
+@media (max-width: 1100px) {
+  .overview { grid-template-columns: 1fr; gap: 56px; min-height: 0; padding: 72px 0; }
+  .overview h2 { white-space: normal; }
+  .prow { --thumb: 220px; }
+}
 @media (max-width: 1000px) {
   :root { --gutter: 16px; }
   .top { gap: 12px; }
-  .principles { grid-template-columns: 1fr; gap: 26px; }
-  .principles h3 { margin-top: 10px; }
   .dsr-flow { grid-template-columns: 1fr; gap: 24px; }
   .dsr-flow li + li::before { left: 50%; top: -17px; transform: translateX(-50%) rotate(135deg); }
   .wrap { padding: 0 16px; }
   .psection { padding: 72px 0; }
-  .prow { gap: 36px; }
   .showcase { grid-template-columns: 1fr; gap: 20px; }
   .tour { position: static; order: 2; }
   .stage { width: 100%; }
@@ -396,10 +415,12 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
   .foot { padding: 0 16px 32px; }
 }
 @media (max-width: 760px) {
-  .prow { grid-template-columns: 1fr; gap: 22px; }
-  .plist > li + li { margin-top: 48px; padding-top: 48px; }
-  .psection { padding: 64px 0; }
-  .psection h2 { margin-bottom: 36px; }
+  .prow { --thumb: 116px; gap: 16px; align-items: start; }
+  .prow-title { font-size: 17px; }
+  .prow-desc { font-size: 14px; }
+  .overview { padding: 56px 0; gap: 48px; }
+  .principles li { grid-template-columns: 44px minmax(0, 1fr); }
+  .numeral { font-size: 26px; }
   .pager b { font-size: 16px; }
 }
 @media (max-width: 640px) {

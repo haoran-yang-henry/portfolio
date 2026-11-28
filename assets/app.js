@@ -395,7 +395,7 @@
 
   // Links from earlier versions of the site
   const OLD_PROJECTS = { "meeting-kms": "meeting-kms", "customer-agent": "customer-service-agent", kgmistral: "kgmistral", "data-storytelling": "hotelpulse" };
-  const PROFILE_SECTIONS = { start: null, profil: "philosophy", projekte: "selected-projects", philosophy: "philosophy", "selected-projects": "selected-projects" };
+  const PROFILE_SECTIONS = { start: null, profil: "overview", projekte: "overview", overview: "overview", philosophy: "overview", "selected-projects": "overview" };
 
   function projectRoute(slug, [scene, step] = []) {
     if (scene === "ergebnisse") return { view: slug, results: true };

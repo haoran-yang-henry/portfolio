@@ -18,7 +18,11 @@
 
     // ── profile ──
     "Projekte ansehen": "View projects",
-    "Wie ich KI-Systeme baue": "How I build AI systems",
+    "Ich entwerfe und entwickle zuverlässige KI-Systeme, die organisationales Wissen, intelligente Agenten und reale Geschäftsprozesse verbinden.":
+      "I design and develop reliable AI systems that connect organizational knowledge, intelligent agents and real-world business processes.",
+    "Meine Arbeit verbindet AI Engineering, menschzentriertes Design und empirische Evaluation.":
+      "My work bridges AI engineering, human-centered design and empirical evaluation.",
+    "Wie ich KI-gestützte Lösungen baue": "How I build AI-powered solutions",
     Kontext: "Context",
     "Lassen sich das nötige Wissen und die nötigen Aktionen im KI-System abbilden?":
       "Can the required knowledge and actions be represented within the AI system?",
