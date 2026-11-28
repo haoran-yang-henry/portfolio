@@ -133,25 +133,32 @@ html[lang="en"] .dp h4 { margin-bottom: 14px; }
 
 /* Profile, intro: the poster's dots on the right, the name in a serif on the left */
 .hero { position: relative; overflow: hidden; display: flex; align-items: center; min-height: min(calc(100svh - var(--nav-h)), 880px); padding: 56px var(--gutter) 72px; }
-.hero-art { position: absolute; inset: 0; pointer-events: none; -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 98%); mask-image: linear-gradient(180deg, #000 72%, transparent 98%); }
+.hero-art {
+  --clear: calc(var(--gutter) + 660px); /* text column (560px) + about 100px of air */
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 98%), linear-gradient(90deg, transparent var(--clear), #000 calc(var(--clear) + 300px));
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(180deg, #000 72%, transparent 98%), linear-gradient(90deg, transparent var(--clear), #000 calc(var(--clear) + 300px));
+  mask-composite: intersect;
+}
 .hero-art img {
   position: absolute;
-  left: 15%;
+  left: 24%;
   top: 47%;
   width: max(100%, calc(min(100svh - var(--nav-h), 880px) * 1.75));
   height: auto;
   transform: translateY(-50%);
   opacity: 0.9;
-  -webkit-mask-image: linear-gradient(90deg, transparent 30%, #000 54%);
-  mask-image: linear-gradient(90deg, transparent 30%, #000 54%);
 }
-.hero-text { position: relative; max-width: 660px; }
+.hero-text { position: relative; max-width: 560px; }
 .hero-name { margin: 22px 0 0; font: 400 clamp(46px, 4.8vw, 80px)/1.02 "Source Serif 4", Georgia, serif; letter-spacing: -0.012em; }
 .hero-rule { display: block; width: 76px; height: 2px; margin: 28px 0 22px; background: var(--accent); }
 .hero-tagline { margin: 0; font: italic 400 clamp(23px, 2vw, 31px)/1.25 "Source Serif 4", Georgia, serif; }
 .hero-intro { margin-top: 20px; }
-.hero-intro p { margin: 0; max-width: 34em; font-size: clamp(17px, 1.3vw, 19.5px); line-height: 1.55; color: color-mix(in srgb, var(--fg) 86%, var(--bg)); }
-.hero-intro p + p { margin-top: 10px; }
+.hero-intro p { margin: 0; max-width: 30em; font-size: clamp(17px, 1.2vw, 18.5px); line-height: 1.62; color: color-mix(in srgb, var(--fg) 86%, var(--bg)); }
+.hero-intro p + p { margin-top: 12px; }
 .hero-focus { margin: 22px 0 0; font-size: 15px; }
 .hero-degree { margin: 6px 0 0; font-size: 13.5px; color: var(--muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 36px 0 0; }
@@ -402,6 +409,11 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
 }
 @media (max-width: 1000px) {
   :root { --gutter: 16px; }
+  /* the text takes the width; the dots get their own band below it */
+  .hero { --band: clamp(240px, 42vw, 380px); align-items: flex-start; min-height: 0; padding: 48px var(--gutter) var(--band); }
+  .hero-art { inset: auto 0 0 0; height: var(--band); overflow: hidden; -webkit-mask-image: linear-gradient(180deg, transparent, #000 40%, #000 82%, transparent); mask-image: linear-gradient(180deg, transparent, #000 40%, #000 82%, transparent); }
+  /* the saddle's centre (55 % down the picture, 175vw wide) in the middle of the band */
+  .hero-art img { left: -42%; top: auto; bottom: calc(var(--band) / 2 - 44vw); width: 175%; transform: none; -webkit-mask-image: none; mask-image: none; }
   .top { gap: 12px; }
   .dsr-flow { grid-template-columns: 1fr; gap: 24px; }
   .dsr-flow li + li::before { left: 50%; top: -17px; transform: translateX(-50%) rotate(135deg); }
@@ -431,9 +443,6 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
   .mega-list a { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; padding: 10px; }
   .mega-list img { width: 96px; }
   [data-view="project"] { padding-top: 32px; }
-  .hero { align-items: flex-start; min-height: 0; padding: 48px var(--gutter) 230px; }
-  .hero-art { -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent); mask-image: linear-gradient(180deg, #000 88%, transparent); }
-  .hero-art img { left: -42%; top: auto; bottom: -6%; width: 175%; transform: none; -webkit-mask-image: linear-gradient(180deg, transparent 38%, #000 62%); mask-image: linear-gradient(180deg, transparent 38%, #000 62%); }
 }
 @media (max-width: 480px) {
   /* brand, three links and the language switch in one row on a phone */
