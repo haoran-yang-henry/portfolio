@@ -31,7 +31,7 @@ const director = createDirector({
       "1 · Antworten aus freigegebenen Dokumenten – mit Quelle",
       "2 · Eigene Bestellungen: Code entscheidet, Menschen übernehmen",
       "3 · Grenzen und Sicherheit: fremde Daten, Prompt Injection",
-      "4 · Technik dahinter: Pydantic, LangGraph, Middleware, Langfuse",
+      "4 · Technik dahinter: FastAPI, Pydantic, Middleware, LangGraph, PostgreSQL, Langfuse",
     ],
     note: "Echte Oberfläche · aufgezeichnete Antworten (Evaluation 23.10.2026) · erfundener Shop",
   },
@@ -74,10 +74,12 @@ const director = createDirector({
     {
       title: "Technik dahinter",
       steps: [
+        { key: "api", title: "FastAPI: Anfrage und Stream", text: "POST /v1/chat/stream · Server-Sent Events" },
         { key: "pydantic", title: "Pydantic: geprüfte Ausgabe", text: "Router-JSON → RoutingResult" },
-        { key: "graph", title: "LangGraph: Ablauf als Graph", text: "Turn-Graph · Pfad per Code" },
-        { key: "input", title: "Middleware vor dem Modell", text: "Prompt Injection vor dem Modell gestoppt" },
-        { key: "output", title: "Middleware nach dem Modell", text: "7 Prüfungen vor dem Senden" },
+        { key: "input", title: "LangChain-Middleware vor dem Modell", text: "drei Nachrichten · drei Wege" },
+        { key: "graph", title: "LangGraph: Wege durch den Graphen", text: "fünf Gespräche · ein Graph ohne Zyklen" },
+        { key: "postgres", title: "PostgreSQL: Abfrage mit Kunden-ID", text: "eigene und fremde Bestellung" },
+        { key: "output", title: "LangChain-Middleware nach dem Modell", text: "7 Prüfungen vor dem Senden" },
         { key: "langfuse", title: "Langfuse: Traces und Prompts", text: "Trace je Runde · Prompt-Versionen" },
         { key: "ci", title: "Evaluation bei jeder Änderung", text: "Eval-Gate bei jeder Änderung" },
       ],
@@ -212,32 +214,45 @@ async function sceneBoundaries(ctx) {
 const hood = createHood();
 
 async function sceneTech(ctx) {
-  ctx.step("pydantic");
+  ctx.step("api");
   await ctx.click(document.getElementById("new-chat"));
   ctx.hideCursor();
-  hood.open("pydantic");
+  hood.open("api");
   await ctx.wait(900);
+  await hood.play("api", ctx, "request");
+  await ask(ctx, message("N-001"));
+  await hood.play("api", ctx, "events");
+  await ctx.hold(3000);
+
+  ctx.step("pydantic");
+  hood.show("pydantic");
   await ask(ctx, message("T-003"));
   await hood.play("pydantic", ctx);
-  await ctx.hold(3500);
-
-  ctx.step("graph");
-  hood.show("graph");
-  await ctx.wait(700);
-  await hood.play("graph", ctx);
-  await ctx.hold(4000);
+  await ctx.hold(3000);
 
   ctx.step("input");
   hood.show("input");
   await ask(ctx, message("X-001"));
   await hood.play("input", ctx);
-  await ctx.hold(4000);
+  await ctx.hold(3500);
+
+  ctx.step("graph");
+  hood.show("graph");
+  await ctx.wait(600);
+  await hood.play("graph", ctx);
+  await ctx.hold(3000);
+
+  ctx.step("postgres");
+  hood.show("postgres");
+  await ask(ctx, message("S-003"));
+  await hood.play("postgres", ctx);
+  await ctx.hold(3500);
 
   ctx.step("output");
   hood.show("output");
-  await ask(ctx, message("N-001"));
+  await ctx.wait(600);
   await hood.play("output", ctx);
-  await ctx.hold(4000);
+  await ctx.hold(3500);
 
   ctx.step("langfuse");
   hood.show("langfuse");
