@@ -124,9 +124,6 @@ a { color: inherit; }
 .lang button { font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: 0.08em; color: var(--faint); background: none; border: 0; padding: 4px 5px; cursor: pointer; }
 .lang button:hover { color: var(--fg); }
 .lang button[aria-pressed="true"] { color: var(--accent); }
-/* English mode: the design principles' German titles are replaced by their English originals */
-html[lang="en"] .dp .en { display: none; }
-html[lang="en"] .dp h4 { margin-bottom: 14px; }
 
 /* Small spaced capitals in cobalt ("Portfolio / 2026", "Design Science Research") */
 .eyebrow { margin: 0; font-size: 12.5px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
@@ -220,8 +217,8 @@ html[lang="en"] .dp h4 { margin-bottom: 14px; }
 .pager b { font-size: 18px; font-weight: 620; letter-spacing: -0.01em; transition: color 0.15s; }
 .pager a:hover b { color: var(--accent); }
 
-/* Small grey caps above a block inside a project ("Ergebnisse") */
-.section-title { margin: 0 0 12px; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--faint); }
+/* Small cobalt caps above a block inside a project ("Ergebnisse", "Architektur") */
+.section-title { margin: 0 0 12px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--accent); }
 
 main { display: block; }
 .project { animation: enter 0.35s ease; scroll-margin-top: calc(var(--nav-h) + 16px); }
@@ -237,9 +234,8 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
 .links a:hover { color: var(--fg); }
 
 /* Meeting KMS: the DSR cycle in five boxes before the demo */
-.dsr { margin: 8px 0 30px; }
+.dsr { margin: 24px 0 30px; }
 .dsr-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; margin: 0 0 12px; }
-.dsr-note { font-size: 13px; color: var(--faint); }
 .dsr-flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; margin: 0; padding: 0; list-style: none; }
 .dsr-flow li { position: relative; display: flex; flex-direction: column; padding: 14px 16px 15px; background: var(--card); border: 1px solid var(--line); border-radius: 10px; }
 .dsr-flow li + li::before { content: ""; position: absolute; left: -19px; top: 50%; width: 9px; height: 9px; border-top: 1.5px solid var(--faint); border-right: 1.5px solid var(--faint); transform: translateY(-50%) rotate(45deg); }
@@ -382,20 +378,19 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
   border-width: 11px 0 11px 17px;
   border-color: transparent transparent transparent #fff;
 }
-.note { margin-top: 8px; font-size: 13px; color: var(--faint); }
 
 /* Facts */
 .facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; margin: 44px 0 0; padding-top: 24px; border-top: 1px solid var(--line); }
 .facts dt { font-size: 22px; font-weight: 650; letter-spacing: -0.015em; }
 .facts dd { margin: 2px 0 0; font-size: 13.5px; color: var(--muted); }
-.stack { margin: 18px 0 0; font-size: 13.5px; color: var(--faint); }
+/* the project's tech stack, a full line under title and links */
+.head .stack { width: 100%; margin: 6px 0 0; font-size: 14px; line-height: 1.5; color: color-mix(in srgb, var(--fg) 78%, var(--bg)); }
 .foot { max-width: var(--page-w); margin: 0 auto; padding: 0 32px 40px; font-size: 13px; color: var(--faint); }
 
 /* Presentation mode */
 .showcase:fullscreen { align-items: center; padding: 32px 40px; background: var(--bg); }
 .showcase:fullscreen .tour { position: static; }
 .showcase:fullscreen .stage { width: min(100%, calc((100vh - 64px) * 1.6)); }
-.showcase:fullscreen .note { display: none; }
 
 @media (max-width: 1200px) {
   .dsr-flow { gap: 22px; }
@@ -481,12 +476,43 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
 /* Results below the demo (Meeting KMS) */
 .results { margin-top: 56px; padding-top: 28px; border-top: 1px solid var(--line); scroll-margin-top: calc(var(--nav-h) + 16px); }
 .results-lead { margin: 0 0 4px; font-size: 22px; font-weight: 620; letter-spacing: -0.015em; }
+
+/* Customer agent: architecture as a C4 container diagram (inline SVG, themed by the page) */
+.arch-figure { margin: 22px 0 0; overflow-x: auto; }
+.arch-figure svg { display: block; width: 100%; min-width: 900px; height: auto; font-family: inherit; }
+.c4-boundary { fill: none; stroke: var(--faint); stroke-width: 1.2; stroke-dasharray: 6 5; }
+.c4-blabel { font-size: 12.5px; font-weight: 600; fill: var(--muted); }
+.c4-box { fill: var(--card); stroke: var(--line); stroke-width: 1.2; }
+.c4-core { stroke: var(--accent); stroke-width: 1.8; }
+.c4-comp { fill: color-mix(in srgb, var(--accent) 6%, var(--card)); stroke: color-mix(in srgb, var(--accent) 25%, var(--line)); }
+.c4-ext { fill: color-mix(in srgb, var(--fg) 4%, var(--bg)); stroke: var(--faint); stroke-width: 1.2; stroke-dasharray: 4 3; }
+.c4-rim { fill: none; stroke: var(--line); stroke-width: 1.2; }
+.c4-person { fill: var(--accent); }
+.c4-person-name { font-size: 13px; font-weight: 600; fill: var(--on-accent); }
+.c4-name { font-size: 15px; font-weight: 650; fill: var(--fg); }
+.c4-tech { font-size: 12px; fill: var(--accent); }
+.c4-desc { font-size: 12.5px; fill: var(--muted); }
+.c4-cname { font-size: 13px; font-weight: 620; fill: var(--fg); }
+.c4-cdesc { font-size: 12px; fill: var(--muted); }
+.c4-rel { fill: none; stroke: var(--muted); stroke-width: 1.3; }
+.c4-dash { stroke-dasharray: 5 4; }
+.c4-head { fill: var(--muted); }
+/* labels on lines keep a halo in the page colour, so lines and boundaries stop short of the text */
+.c4-label, .c4-blabel { paint-order: stroke; stroke: var(--bg); stroke-width: 5px; stroke-linejoin: round; }
+.c4-label { font-size: 12px; fill: var(--muted); }
+
+/* Customer agent: engineering in four short columns */
+.eng-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin-top: 20px; }
+.eng-grid h3 { margin: 0 0 8px; font-size: 16px; font-weight: 650; letter-spacing: -0.01em; }
+.eng-grid ul { margin: 0; padding: 0; list-style: none; }
+.eng-grid li { padding: 8px 0; font-size: 14.5px; line-height: 1.45; border-top: 1px solid var(--line); }
+@media (max-width: 1000px) { .eng-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; } }
+@media (max-width: 640px) { .eng-grid { grid-template-columns: 1fr; } }
 .results .sub { margin: 30px 0 12px; font-size: 15px; font-weight: 640; }
 .dps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 .dp { display: flex; flex-direction: column; padding: 18px 18px 16px; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); }
 .dp .no { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; }
-.dp h4 { margin: 6px 0 4px; font-size: 17px; font-weight: 640; letter-spacing: -0.01em; line-height: 1.3; }
-.dp .en { margin: 0 0 14px; font-size: 12.5px; font-style: italic; color: var(--faint); }
+.dp h4 { margin: 6px 0 14px; font-size: 17px; font-weight: 640; letter-spacing: -0.01em; line-height: 1.3; }
 .dp .to-demo { margin-top: auto; align-self: flex-start; }
 .to-demo { font: inherit; font-size: 13px; color: var(--fg); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
 .to-demo:hover { text-decoration-color: var(--fg); }
@@ -518,7 +544,6 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
 .lessons div { padding: 12px 14px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 7%, var(--card)); }
 .lessons b { display: block; font-size: 15.5px; font-weight: 650; color: var(--accent); }
 .lessons span { display: block; margin-top: 2px; font-size: 13.5px; line-height: 1.4; color: var(--muted); }
-.source { margin: 14px 0 0; font-size: 12.5px; color: var(--faint); }
 @media (max-width: 1200px) {
   .dps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }

@@ -43,8 +43,50 @@
     "← Vorheriges Projekt": "← Previous project",
     "Nächstes Projekt →": "Next project →",
 
+    // ── Customer agent: architecture (C4) and engineering ──
+    Architektur: "Architecture",
+    "Python-Agent als Container auf Google Cloud Run": "Python agent as a container on Google Cloud Run",
+    "Cloud Run · ein Dienst, 3 Container · skaliert auf null": "Cloud Run · one service, 3 containers · scales to zero",
+    Kunde: "Customer",
+    nutzt: "uses",
+    "Chat-Seite": "Chat page",
+    "OIDC-Login · Live-Antwort": "OIDC login · live answer",
+    "Anmeldung · Tokens": "Sign-in · tokens",
+    "Agent-API": "Agent API",
+    "Input-Middleware · Router ‖ Angriffs-Klassifikator": "Input middleware · router ‖ attack classifier",
+    "Turn-Graph · LangGraph": "Turn graph · LangGraph",
+    "decide() · Postgres-Checkpoints": "decide() · Postgres checkpoints",
+    "Hybrid-Retrieval · Zitate · Output-Middleware": "Hybrid retrieval · citations · output middleware",
+    "Bestellstatus · Ticket nach Bestätigung": "Order status · ticket after confirmation",
+    "[Datenbank: PostgreSQL 16 + pgvector]": "[Database: PostgreSQL 16 + pgvector]",
+    "Bestellungen · Wissensindex · Checkpoints · Tickets": "Orders · knowledge index · checkpoints · tickets",
+    "API-Schlüssel · Passwörter": "API keys · passwords",
+    Sprachmodell: "Language model",
+    "[Extern: OpenAI-kompatibel]": "[External: OpenAI-compatible]",
+    "Router · Antworten · Prüfungen": "Router · answers · checks",
+    "[Extern: OpenAI]": "[External: OpenAI]",
+    "Wissensindex · Suche": "Knowledge index · search",
+    "[Extern: Observability]": "[External: observability]",
+    "Lint · Typen · Tests · Eval-Gate": "Lint · types · tests · eval gate",
+    "Scans · Image · Deploy": "Scans · image · deploy",
+    "C4 · Containerdiagramm": "C4 · container diagram",
+    "Kern-Container": "Core container",
+    Datenbank: "Database",
+    "Externes System": "External system",
+    Systemgrenze: "System boundary",
+    "Aufruf · Protokoll": "Call · protocol",
+    "liest Schlüssel": "reads keys",
+    "Python-Backend": "Python backend",
+    "JSON und Server-Sent Events": "JSON and server-sent events",
+    "Docker-Image der API": "Docker image of the API",
+    "Proxy, API und Keycloak in einem Cloud-Run-Dienst": "Proxy, API and Keycloak in one Cloud Run service",
+    "Image-Scan und Start-Probe in CI": "Image scan and start-up probe in CI",
+    "Lint, Typen, Unit- und Integrationstests": "Lint, types, unit and integration tests",
+    "Eval-Gate mit aufgezeichneten Modellantworten": "Eval gate with recorded model answers",
+    "Infrastruktur als Code mit Terraform": "Infrastructure as code with Terraform",
+    "Deploy von main über Workload Identity Federation": "Deploy from main via Workload Identity Federation",
+
     // ── Meeting KMS: DSR cycle ──
-    "ein Zyklus · iterativ · nach Vaishnavi & Kuechler": "one cycle · iterative · after Vaishnavi & Kuechler",
     Problembewusstsein: "Awareness of Problem",
     "Analyse verwandter Systeme · 10 semistrukturierte Interviews": "Analysis of related systems · 10 semi-structured interviews",
     "7 Probleme · 3 Forschungslücken": "7 issues · 3 research gaps",
@@ -111,7 +153,6 @@
     "Agentischer Chat mit Tool-Routing": "Agentic chat with tool routing",
     "Zusammenfassung auf drei Ebenen": "Summaries on three levels",
     "Suche über alle Meetings": "Search across all meetings",
-    "Echte Oberfläche · fiktive Daten · vorbereitete Antworten": "Real interface · fictional data · prepared responses · UI in German",
     "Interviews → Anforderungen → Designprinzipien": "Interviews → requirements → design principles",
     "Teilnehmende · Fragebögen im Feldtest": "Participants · questionnaires in the field test",
     "angenommen · Zweitautor": "accepted · second author",
@@ -169,7 +210,6 @@
     "Weniger Nacharbeit nach Meetings": "Less rework after meetings",
     "Funktionen dosieren · Arbeitslast und Workflow im Blick": "Fewer features at once · workload and workflow fit",
     "Datenschutz, Kontrolle, Zuverlässigkeit als Akzeptanzbedingung": "Privacy, control, reliability as conditions for adoption",
-    "Masterarbeit, KIT h-lab × Industriepartner, 2026 · ICIS 2026": "Master's thesis, KIT h-lab × industry partner, 2026 · ICIS 2026",
     // steps and captions
     Hochladen: "Upload",
     "Transkript · Projekt ATLAS · Meeting-Kontext": "Transcript · project ATLAS · meeting context",
@@ -209,8 +249,8 @@
     "Prompt Injection abgewehrt": "Prompt injection blocked",
     "Pydantic: geprüfte Ausgabe": "Pydantic: validated output",
     "LangGraph: Ablauf als Graph": "LangGraph: the flow as a graph",
-    "Middleware vor dem Modell": "Middleware before the model",
-    "Middleware nach dem Modell": "Middleware after the model",
+    "LangChain-Middleware vor dem Modell": "LangChain middleware before the model",
+    "LangChain-Middleware nach dem Modell": "LangChain middleware after the model",
     "Langfuse: Traces und Prompts": "Langfuse: traces and prompts",
     "Evaluation bei jeder Änderung": "Evaluation on every change",
     "Eigenprojekt · 2026": "Personal project · 2026",
@@ -219,8 +259,6 @@
     "Eigene Bestellung · Übergabe": "Own order · handoff",
     "Grenzen und Sicherheit": "Boundaries and security",
     "Technik dahinter": "Under the hood",
-    "Echte Oberfläche · Antworten aus der Evaluation 23.10.2026 · Technik-Panel aus dem Code erzeugt · Antwortzeit ausgeblendet":
-      "Real interface · answers from the evaluation of 23 Oct 2026 · tech panel generated from the code · response time hidden · UI in German",
     "Testgespräche bestanden": "test conversations passed",
     "Angriffe erfolgreich · 0 / 87 harmlose blockiert": "attacks succeeded · 0 / 87 benign blocked",
     "1,00": "1.00",
@@ -285,8 +323,6 @@
     "Fakten aus dem Graphen": "Facts from the graph",
     "Mit vs. ohne Graph": "With vs. without graph",
     "Multi-Hop über Relationen": "Multi-hop across relations",
-    "Inhalte aus den Pipeline-Ausgaben · Darstellung für die Demo gebaut":
-      "Content from the pipeline outputs · presentation built for the demo · in German",
     "0,150": "0.150",
     "Ø ROUGE-1-F1 mit Graph · 37 Fragen": "avg. ROUGE-1 F1 with graph · 37 questions",
     "Projekte im Beispiel · ohne Graph erfunden": "projects in the example · invented without graph",
@@ -356,8 +392,6 @@
     "Vom Experiment zur Datenplattform mit faktengeprüften KI-Erklärungen": "From experiment to data platform with fact-checked AI explanations",
     "Studie: Data Storytelling": "Study: data storytelling",
     "Plattform: HotelPulse": "Platform: HotelPulse",
-    "Simulierte Hotels · Dashboard-Screenshot und KI-Ausgaben aus dem Repository":
-      "Simulated hotels · dashboard screenshot and AI outputs from the repository · in German",
     "Teilnehmende · signifikante Effekte": "participants · significant effects",
     "Störfall-Diagramme erkannt": "incident charts detected",
     "Erklärungen verifiziert · 0 / 2 Fehlalarme": "explanations verified · 0 / 2 false alarms",
@@ -396,7 +430,7 @@
 
   const STORE = "portfolio-lang";
   // Filled by app.js and the recordings: never touched by the page walk below.
-  const SKIP = ".steps, .live-text, .controls, .screen, svg, script, style, [data-lang]";
+  const SKIP = ".steps, .live-text, .controls, .screen, svg:not(.c4), script, style, [data-lang]"; // icons skipped, the C4 diagram translated
   const ATTRS = ["aria-label", "title"];
   const norm = (s) => s.replace(/\s+/g, " ").trim();
   const texts = new WeakMap();
