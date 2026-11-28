@@ -249,14 +249,16 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
 /* Showcase: tour + stage */
 .showcase { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 40px; align-items: start; }
 .tour { position: sticky; top: calc(var(--nav-h) + 24px); display: flex; flex-direction: column; gap: 16px; }
-/* Features as chapters: a quiet rail on the left; the playing feature's rail fills with its progress */
+/* Features as chapters: a quiet rail on the left; the playing feature's rail fills with its progress
+   in the accent colour (grey while paused, like the bar under the screen) */
 .features { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; }
 .features > li { position: relative; padding-left: 16px; }
 .features > li::before,
 .features > li::after { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; border-radius: 2px; }
 .features > li::before { background: var(--line); }
-.features > li::after { background: var(--fg); transform: scaleY(var(--p, 0)); transform-origin: 50% 0; opacity: 0; transition: opacity 0.2s; }
+.features > li::after { background: var(--accent); transform: scaleY(var(--p, 0)); transform-origin: 50% 0; opacity: 0; transition: opacity 0.2s; }
 .features > li:has(> .feature[aria-current="true"])::after { opacity: 1; }
+.is-paused .features > li::after { background: var(--faint); }
 .feature {
   display: block;
   width: 100%;
@@ -272,8 +274,9 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
   cursor: pointer;
   transition: color 0.15s;
 }
-.feature:hover, .feature[aria-current="true"] { color: var(--fg); }
-/* steps: a level below the feature — indented, smaller, regular weight; the active one gets a dot */
+.feature:hover { color: var(--fg); }
+.feature[aria-current="true"] { color: var(--accent); }
+/* steps: a level below the feature — indented, smaller, regular weight; the active one turns accent and gets a dot */
 .steps { list-style: none; margin: -2px 0 8px; padding: 0 0 0 14px; }
 .step {
   position: relative;
@@ -292,8 +295,8 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
   transition: color 0.15s;
 }
 .step:hover { color: var(--muted); }
-.step[aria-current="true"] { color: var(--fg); }
-.step[aria-current="true"]::before { content: ""; position: absolute; left: -11px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--fg); }
+.step[aria-current="true"] { color: var(--accent); }
+.step[aria-current="true"]::before { content: ""; position: absolute; left: -11px; top: 50%; width: 5px; height: 5px; margin-top: -2.5px; border-radius: 50%; background: var(--accent); }
 .live-text { display: flex; flex-direction: column; gap: 2px; margin: 0 0 8px; font-size: 13px; line-height: 1.45; color: var(--muted); }
 .live-text strong { font-weight: 560; color: var(--fg); }
 
