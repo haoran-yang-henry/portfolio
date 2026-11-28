@@ -87,19 +87,15 @@
     "Deploy von main über Workload Identity Federation": "Deploy from main via Workload Identity Federation",
 
     // ── Meeting KMS: DSR cycle ──
-    Problembewusstsein: "Awareness of Problem",
     "Analyse verwandter Systeme · 10 semistrukturierte Interviews": "Analysis of related systems · 10 semi-structured interviews",
     "7 Probleme · 3 Forschungslücken": "7 issues · 3 research gaps",
-    Lösungsvorschlag: "Suggestion",
     "Synthese aus Theorie und Interviews": "Synthesis of theory and interviews",
     "12 Anforderungen · 4 Designprinzipien · 8 Design-Features": "12 design requirements · 4 design principles · 8 design features",
-    Entwicklung: "Development",
     "Full-Stack-Prototyp · React · TypeScript · Supabase Edge Functions": "Full-stack prototype · React · TypeScript · Supabase Edge Functions",
     "Funktionsfähiges agentisches KMS": "Working agentic KMS",
     "Within-Subject-Feldstudie · 4 Systemvarianten · UEQ · NASA-TLX": "Within-subject field study · 4 system variants · UEQ · NASA-TLX",
     "Erklärbarkeit ↑ · Zusammenfassungsqualität ↑ · Arbeitslast ↑": "Explainability ↑ · summary quality ↑ · workload ↑",
     "Ergebnisse ↓": "Results ↓",
-    Schlussfolgerung: "Conclusion",
     "Analyse der Evaluation · Gioia-Methode": "Analysis of the evaluation · Gioia method",
     "Designwissen für Forschung und Praxis": "Design knowledge for research and practice",
 
