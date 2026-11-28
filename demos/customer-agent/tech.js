@@ -469,7 +469,26 @@ export const TECH = {
       "standalone_query": "standalone_query: str",
       "clarification_question": "clarification_question: str | None = None",
       "source": "source: RoutingSource"
-    }
+    },
+    "llmFields": [
+      "intent",
+      "confidence",
+      "about_specific_order",
+      "third_party",
+      "money_demand",
+      "change_request",
+      "confirmation",
+      "defect_reported",
+      "standalone_query",
+      "clarification_question"
+    ],
+    "validators": {
+      "intent": "before",
+      "confidence": "before"
+    },
+    "smuggled": "NE-100198",
+    "clamped": 1.0,
+    "fallback": "fallback"
   },
   "retrieval": {
     "rrfK": 60

@@ -46,7 +46,7 @@ const STACK = [
 ];
 const VIEWS = {
   api: { lib: "fastapi", title: "API und Streaming", sub: "Eine Anfrage, Antwort als Server-Sent Events", stack: ["python", "fastapi", "pydantic"] },
-  pydantic: { lib: "pydantic", title: "Strukturierte Ausgabe", sub: "Modell-JSON → geprüftes Objekt", stack: ["pydantic"] },
+  pydantic: { lib: "pydantic", title: "Strukturierte Ausgabe", sub: "Zwei Quellen → ein geprüftes Objekt", stack: ["pydantic"] },
   graph: { lib: "langgraph", title: "Orchestrierung", sub: "Ein Graph · fünf Gespräche · Code wählt den Weg", stack: ["langgraph", "postgres"] },
   postgres: { lib: "postgres", title: "Daten in PostgreSQL", sub: "Kunden-ID aus dem Token steht in der Abfrage", stack: ["postgres"] },
   input: { lib: "langchain", title: "Eingangsprüfung", sub: "Drei Nachrichten · drei Wege vor dem Modell", stack: ["langchain"] },
@@ -267,83 +267,138 @@ function viewPostgres() {
   };
 }
 
-// ── 1 · Pydantic ─────────────────────────────────────────────────────────────
+// ── 1 · Pydantic: two lanes into one RoutingResult ──────────────────────────
+// The model's JSON is checked by _LLMRouting; the order number comes from the customer's own text
+// (regex); code sets source and merges both into the frozen RoutingResult.
 function viewPydantic() {
-  const { raw, result, source, message, case: id } = TECH.routing;
+  const r = TECH.routing;
+  const { raw, result, message, case: id } = r;
+  if (r.llmFields.includes("order_id") || "order_id" in raw) fail("the model can set order_id now");
   const el = h("section", "hood-view v-pydantic");
   caseLine(el, id, message);
-  const grid = h("div", "pd-grid", el);
+  const flow = h("div", "pd-flow", el);
 
-  const left = card(grid, "Router-Modell · Text", `${TECH.config.router_prompt} · CI-Aufnahme`);
-  const json = h("div", "code", left);
-  const keys = Object.keys(raw);
+  // lane 1: the model's text → _LLMRouting
+  const modelCard = card(flow, "Router-Modell", `JSON · ${TECH.config.router_prompt} · CI-Aufnahme`, "lane-in l1");
+  const code = h("div", "code", modelCard);
   const jsonLines = [];
-  const line = (parent, parts) => {
-    const row = h("div", "ln rv", parent);
-    for (const [cls, text] of parts) mono(row, text, cls);
-    jsonLines.push(row);
-  };
-  line(json, [["p", "{"]]);
-  keys.forEach((k, i) => line(json, [["p", "  "], ["k", JSON.stringify(k)], ["p", ": "], ["v", JSON.stringify(raw[k]) + (i < keys.length - 1 ? "," : "")]]));
-  line(json, [["p", "}"]]);
+  const keys = Object.keys(raw);
+  mono(h("div", "ln", code), "{", "p");
+  keys.forEach((k, i) => {
+    const ln = h("div", "ln ind rv", code);
+    mono(ln, JSON.stringify(k), "k");
+    mono(ln, ": ", "p");
+    mono(ln, JSON.stringify(raw[k]) + (i < keys.length - 1 ? "," : ""), "v");
+    jsonLines.push(ln);
+  });
+  mono(h("div", "ln", code), "}", "p");
+  const arrow1 = h("div", "pd-arrow l1 rv", flow, "→");
+  const check = card(flow, "_LLMRouting", "Pydantic prüft das JSON", "lane-proc l1 rv");
+  const checkRows = [
+    [`${r.llmFields.length} Felder`, "kein order_id, kein source"],
+    ["intent", "muss ein Intent sein"],
+    ["confidence", "auf 0–1 begrenzt"],
+    ["unbekannte Felder", "verworfen"],
+  ].map(([k, v]) => {
+    const row = h("p", "pd-check rv", check);
+    mono(row, k);
+    h("span", "", row, v);
+    return row;
+  });
 
-  const arrow = h("div", "pd-arrow rv", grid, "→");
+  // lane 2: the customer's text → extract_order_id()
+  const msgCard = card(flow, "Originaltext", "Nachricht des Kunden", "lane-in l2 rv");
+  const text = h("p", "pd-msg", msgCard);
+  const at = message.indexOf(result.order_id);
+  if (at < 0) fail("the order number is not in the message");
+  text.append(message.slice(0, at));
+  h("mark", "", text, result.order_id);
+  text.append(message.slice(at + result.order_id.length));
+  const arrow2 = h("div", "pd-arrow l2 rv", flow, "→");
+  const regex = card(flow, "extract_order_id()", "Regex · Code", "lane-proc l2 rv");
+  mono(h("p", "pd-found", regex), result.order_id);
 
-  const right = card(grid, "RoutingResult", "Pydantic · domain/routing.py");
-  const code = h("div", "code model", right);
-  const rows = [];
-  const added = { order_id: "per Regex", source: "per Code" };
-  for (const field of Object.keys(added)) if (field in raw) fail(`${field} came from the model`);
-  const row = (text, value, tag, cls = "") => {
-    const r = h("div", `ln rv ${cls}`.trim(), code);
-    mono(r, text, cls === "comment" ? "c" : "");
-    if (value != null) mono(r, value, "val");
-    if (tag) h("span", "tag-add", r, tag);
-    rows.push(r);
-    return r;
-  };
-  row("class RoutingResult(BaseModel):", null, null, "decl");
-  row("    model_config = ConfigDict(frozen=True)");
-  const shown = ["intent", "confidence", "order_id", "about_specific_order"];
-  const marked = [];
-  for (const f of shown) {
-    const r = row(`    ${source[f]}`, fmt(result[f]), added[f]);
-    if (added[f]) marked.push(r);
-  }
-  const rest = Object.keys(source).filter((f) => !shown.includes(f) && f !== "source").length;
-  row(`    # … ${rest} weitere Felder`, null, null, "comment");
-  marked.push(row(`    ${source.source}`, fmt(result.source), added.source));
+  // merge → RoutingResult
+  const merge = h("div", "pd-merge", flow);
+  const bracket = h("span", "pd-bracket", merge);
+  const res = card(flow, "RoutingResult", "frozen=True · domain/routing.py", "pd-result rv");
+  const ORIGIN = { model: "Modell", regex: "Regex", code: "Code", either: "Modell oder Regex" };
+  const shown = [
+    ["intent", "model"],
+    ["confidence", "model"],
+    ["order_id", "regex"],
+    ["about_specific_order", "either"],
+    ["source", "code"],
+  ];
+  const resRows = shown.map(([field, origin]) => {
+    const row = h("div", `pd-row rv o-${origin}`, res);
+    mono(row, field, "f");
+    mono(row, fmt(result[field]), "val");
+    h("span", "origin", row, ORIGIN[origin]);
+    return row;
+  });
+  const rest = Object.keys(result).length - shown.length;
+  h("p", "pd-rest rv", res, `… ${rest} weitere Felder`);
+  resRows.push(res.querySelector(".pd-rest"));
 
   const notes = facts(el, [
-    ["parse_llm_routing()", "unbrauchbares JSON → FALLBACK · kein Absturz"],
-    ["field_validator", "locker bei Typen · streng bei Werten"],
-    ["frozen=True", "unveränderlich"],
+    ["order_id im JSON?", `verworfen · bleibt ${r.smuggled}`],
+    ["ungültiges JSON", `→ ${r.fallback.toUpperCase()} · kein Absturz`],
+    ["frozen=True", "danach unveränderlich"],
   ]);
+
+  /** The bracket joins the middle of both lanes' right-hand boxes. */
+  function placeBracket() {
+    const top = check.offsetTop + check.offsetHeight / 2 - merge.offsetTop;
+    const bottom = regex.offsetTop + regex.offsetHeight / 2 - merge.offsetTop;
+    bracket.style.top = `${top}px`;
+    bracket.style.height = `${bottom - top}px`;
+  }
 
   return {
     el,
+    reset() {
+      bracket.classList.remove("on");
+    },
     async play(ctx) {
-      ctx.highlight(left);
-      for (const r of jsonLines) {
-        r.classList.add("on");
-        await ctx.wait(70);
+      placeBracket();
+      ctx.highlight(modelCard);
+      for (const ln of jsonLines) {
+        ln.classList.add("on");
+        await ctx.wait(60);
       }
-      await ctx.wait(900);
-      arrow.classList.add("on");
-      await ctx.wait(500);
-      ctx.highlight(right);
-      for (const r of rows) {
-        r.classList.add("on");
-        await ctx.wait(120);
+      await ctx.wait(400);
+      arrow1.classList.add("on");
+      check.classList.add("on");
+      ctx.highlight(check);
+      for (const row of checkRows) {
+        row.classList.add("on");
+        await ctx.wait(380);
       }
+      ctx.note("Pydantic prüft, was das Modell schreibt");
+      await ctx.wait(1400);
+      msgCard.classList.add("on");
+      ctx.highlight(msgCard);
       await ctx.wait(700);
-      for (const r of marked) r.classList.add("mark");
-      ctx.note("order_id per Regex · nie vom Modell");
-      await ctx.wait(2600);
+      arrow2.classList.add("on");
+      regex.classList.add("on");
+      ctx.highlight(regex);
+      ctx.note("Bestellnummer per Regex aus dem Originaltext");
+      await ctx.wait(1600);
+      bracket.classList.add("on");
+      res.classList.add("on");
+      ctx.highlight(res);
+      for (const row of resRows) {
+        row.classList.add("on");
+        await ctx.wait(220);
+      }
+      for (const row of resRows.filter((x) => x.classList.contains("o-regex") || x.classList.contains("o-code"))) row.classList.add("mark");
+      ctx.note("order_id nie vom Modell · source vom Code");
+      await ctx.wait(2400);
       ctx.highlight(null);
       for (const n of notes) {
         n.classList.add("on");
-        await ctx.wait(350);
+        await ctx.wait(400);
       }
     },
   };
