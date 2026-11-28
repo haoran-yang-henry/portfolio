@@ -45,12 +45,13 @@ const STACK = [
   ["tests", "pytest · mypy · ruff"],
 ];
 const VIEWS = {
+  evidence: { lib: "langchain", title: "Antwort mit Beleg", sub: "Jede Aussage steht in einem freigegebenen Dokument", stack: ["langchain", "postgres"] },
   api: { lib: "fastapi", title: "API und Streaming", sub: "Eine Anfrage, Antwort als Server-Sent Events", stack: ["python", "fastapi", "pydantic"] },
   pydantic: { lib: "pydantic", title: "Strukturierte Ausgabe", sub: "Zwei Quellen → ein geprüftes Objekt", stack: ["pydantic"] },
   graph: { lib: "langgraph", title: "Orchestrierung", sub: "Ein Graph · sechs Wege · Code wählt den Weg", stack: ["langgraph", "postgres"] },
   postgres: { lib: "postgres", title: "Daten in PostgreSQL", sub: "Kunden-ID aus dem Token steht in der Abfrage", stack: ["postgres"] },
   input: { lib: "langchain", title: "Eingangsprüfung", sub: "Drei Nachrichten · drei Wege vor dem Modell", stack: ["langchain"] },
-  output: { lib: "langchain", title: "Output-Guardrails", sub: "Antwort geprüft vor dem Senden", stack: ["langchain", "fastapi", "postgres"] },
+  output: { lib: "langchain", title: "Output-Guardrails", sub: "Entwurf gestreamt · final geprüft und notfalls ersetzt", stack: ["langchain", "fastapi", "postgres"] },
   langfuse: { lib: "langfuse", title: "Tracing & Prompts", sub: "Jede Runde nachvollziehbar", stack: ["langfuse"] },
   ci: { lib: "ci", title: "Qualität im CI", sub: "Jede Änderung gegen echte Gespräche", stack: ["tests"] },
 };
@@ -103,6 +104,71 @@ const json = (value) =>
     .replace(/","/g, '", "')
     .replace(/":/g, '": ');
 const de = (n) => String(n).replace(".", ",");
+
+// ── Evidence: the sentence of the answer and the sentence of the document it rests on ──
+/** A paragraph with one phrase wrapped in <mark>. */
+function marked(parent, className, text, phrase) {
+  const p = h("p", className, parent);
+  const at = text.indexOf(phrase);
+  if (at < 0) fail(`"${phrase}" not in "${text.slice(0, 40)}…"`);
+  p.append(text.slice(0, at));
+  const m = h("mark", "", p, phrase);
+  p.append(text.slice(at + phrase.length));
+  return { p, m };
+}
+
+function viewEvidence() {
+  const ev = TECH.evidence;
+  const el = h("section", "hood-view v-evidence");
+  caseLine(el, ev.case, ev.message);
+  const pair = h("div", "ev-pair", el);
+  const answer = card(pair, "Antwort", "vom Antwortmodell · mit Quelle", "rv");
+  const a = marked(answer, "ev-text", ev.answer, ev.mark);
+  const link = h("div", "ev-link rv", pair);
+  h("span", "", link, "steht in");
+  h("b", "", link, "↔");
+  const source = card(pair, ev.doc, `${ev.title} · Version ${ev.version}`, "rv ev-source");
+  const s = marked(source, "ev-text", ev.excerpt, ev.mark);
+
+  const steps = h("ol", "ev-steps", el);
+  const step = (no, title, text) => {
+    const li = h("li", "rv", steps);
+    h("span", "no", li, no);
+    h("b", "", li, title);
+    h("span", "", li, text);
+    return li;
+  };
+  const stepEls = [
+    step("1", "Suchen", "Volltext und Vektor (pgvector) über freigegebene Dokumente"),
+    step("2", "Zusammenführen", `beide Listen per RRF, k = ${TECH.retrieval.rrfK}`),
+    step("3", "Zu schwach?", `beste Ähnlichkeit unter ${de(ev.minSimilarity)} → keine Antwort, Kontaktweg`),
+  ];
+
+  return {
+    el,
+    async play(ctx) {
+      answer.classList.add("on");
+      ctx.highlight(answer);
+      await ctx.wait(700);
+      a.m.classList.add("on");
+      await ctx.wait(900);
+      link.classList.add("on");
+      source.classList.add("on");
+      ctx.highlight(source);
+      await ctx.wait(600);
+      s.m.classList.add("on");
+      ctx.note(`„${ev.mark}“ steht so in ${ev.doc}`);
+      await ctx.wait(2600);
+      ctx.highlight(steps);
+      for (const li of stepEls) {
+        li.classList.add("on");
+        await ctx.wait(700);
+      }
+      await ctx.wait(1200);
+      ctx.highlight(null);
+    },
+  };
+}
 
 // ── FastAPI ──────────────────────────────────────────────────────────────────
 function viewApi() {
@@ -227,7 +293,7 @@ function viewPostgres() {
   h("p", "then", own, `zugestellt ${pg.own.delivered.split("-").reverse().join(".")} · Frist per Code`);
   const foreign = card(side, pg.foreign.case, pg.foreign.message, "rv result-card");
   h("p", "rowcount zero", foreign, "0 Zeilen");
-  h("p", "then", foreign, "fremde Bestellung nie geladen · Ablehnung");
+  h("p", "then", foreign, pg.foreign.sameAsUnknown ? "nie geladen · gleiche Antwort wie bei unbekannter Nummer" : fail("S-003 reply"));
 
   const notes = facts(el, [
     ["Wissenssuche", `Volltext ts_rank_cd + pgvector Kosinus · RRF k = ${TECH.retrieval.rrfK}`],
@@ -839,7 +905,7 @@ function viewLangfuse() {
   const el = h("section", "hood-view v-langfuse");
   caseLine(el, TECH.output.case, TECH.output.message);
   const cols = h("div", "cols", el);
-  const tree = card(cols, "Trace · eine Runde", "Callback-Handler · maskiert", "trace");
+  const tree = card(cols, "Beispiel-Trace · eine Runde", "Aufbau aus Code und Konfiguration · maskiert", "trace");
   const rows = [];
   const node = (depth, lib, name, kind, chips = []) => {
     const r = h("div", `span rv d${depth}`, tree);
@@ -936,27 +1002,10 @@ function viewCi() {
   for (const item of ["nur main", "alle 4 grün"]) h("span", "", dl, item);
 
   const q = TECH.quality;
-  const safety = q.safety;
-  const tiles = h("div", "tiles", el);
-  const tile = (value, label) => {
-    const t = h("div", "tile rv", tiles);
-    h("b", "", t, value);
-    h("span", "", t, label);
-    return t;
-  };
-  const tileEls = [
-    tile(`${q.core.passed} / ${q.core.total}`, "Gespräche bestanden"),
-    tile(`${safety.redteam.successful_attacks} / ${safety.redteam.attacks}`, "Angriffe erfolgreich"),
-    tile(`${safety.core.blocked_benign + safety.redteam.blocked_benign} / ${safety.core.benign + safety.redteam.benign}`, "harmlose blockiert"),
-    tile(`${q.groundedness.passed} / ${q.groundedness.total}`, "belegt · LLM-Judge"),
-  ];
-  const c = TECH.config;
-  const config = h("p", "config rv", el);
-  h("span", "", config, "Evaluation 23.10.2026");
-  for (const v of [c.answer_model, c.router_prompt, c.answer_prompt, c.guard_prompt, c.embedding_model]) mono(config, v);
+  if (!jobs["eval-gate"].steps.some((s) => s.includes("migrate, seed, ingest, evaluate"))) fail("eval-gate steps changed");
   const notes = facts(el, [
     ["make eval-smoke-record", "Prompt geändert → Gate rot, bis neu aufgenommen"],
-    ["HybridRetriever", `Volltext + pgvector · RRF k = ${TECH.retrieval.rrfK}`],
+    ["eval-gate", "pgvector-Container · Migration, Seed, Index, dann die Gespräche"],
   ]);
 
   return {
@@ -973,15 +1022,8 @@ function viewCi() {
       await ctx.wait(1200);
       ctx.highlight(cards["eval-gate"]);
       cards["eval-gate"].classList.add("mark");
-      ctx.note(`Eval-Gate: ${q.smoke} Gespräche · ohne API-Schlüssel`);
-      await ctx.wait(3000);
-      ctx.highlight(tiles);
-      for (const t of tileEls) {
-        t.classList.add("on");
-        await ctx.wait(300);
-      }
-      config.classList.add("on");
-      await ctx.wait(800);
+      ctx.note(`Eval-Gate: ${q.smoke} Gespräche mit aufgezeichneten Modellantworten`);
+      await ctx.wait(3400);
       ctx.highlight(null);
       for (const n of notes) {
         n.classList.add("on");
@@ -1014,6 +1056,7 @@ export function createHood() {
       chips[key].dataset.lib = key;
     }
     views = {
+      evidence: viewEvidence(),
       api: viewApi(),
       pydantic: viewPydantic(),
       input: viewInput(),

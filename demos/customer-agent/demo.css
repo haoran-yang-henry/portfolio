@@ -359,3 +359,19 @@ body.hood-open .hood { opacity: 1; transform: none; }
 .mini th, .mini td { padding: 2px 6px 2px 0; text-align: left; border-bottom: 1px solid var(--border); }
 .mini th code { color: var(--muted); font-size: 11px; }
 .then { margin: 6px 0 0; font-size: 12px; color: var(--muted); }
+
+/* Marks over phrases of the chat (scene 1: „30 Tage ab Zustellung“, scene 2: the ticket number) */
+.text-mark { position: fixed; z-index: 4; border-radius: 4px; pointer-events: none; background: color-mix(in srgb, #f2b705 38%, transparent); mix-blend-mode: multiply; }
+
+/* Evidence: the sentence of the answer ↔ the sentence of the policy */
+.ev-pair { display: grid; grid-template-columns: minmax(0, 1fr) 70px minmax(0, 1fr); align-items: center; gap: 8px; }
+.ev-text { margin: 4px 0 2px; font-size: 14px; line-height: 1.55; }
+.ev-text mark { padding: 0 2px; border-radius: 4px; color: inherit; background: transparent; transition: background 0.4s; }
+.ev-text mark.on { background: var(--c-mark); font-weight: 700; }
+.ev-link { display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 11.5px; color: var(--muted); }
+.ev-link b { font-size: 22px; line-height: 1; color: var(--c-langchain); }
+.ev-source { border-color: color-mix(in srgb, var(--c-langchain) 40%, var(--border)); }
+.ev-steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; margin: 4px 0 0; padding: 0; list-style: none; }
+.ev-steps li { display: flex; flex-direction: column; gap: 2px; padding: 9px 11px; border-radius: 10px; background: var(--surface-2); font-size: 12px; line-height: 1.4; color: var(--muted); }
+.ev-steps .no { font-size: 11px; font-weight: 700; color: var(--c-langchain); }
+.ev-steps b { font-size: 13px; color: var(--text); }

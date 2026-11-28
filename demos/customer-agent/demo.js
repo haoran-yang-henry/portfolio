@@ -4,6 +4,7 @@
 import { createDirector, namespaceStorage } from "../../demo-kit/demo-kit.js";
 import { DATA } from "./cases.js";
 import { createHood } from "./hood.js";
+import { TECH } from "./tech.js";
 
 namespaceStorage("portfolio-demo:");
 
@@ -50,7 +51,7 @@ const director = createDirector({
       title: "Antwort mit Quellen",
       steps: [
         { key: "question", title: "Frage zur Rückgabe", text: "Rückgabefrist · ohne Bestellbezug" },
-        { key: "source", title: "Antwort mit Quelle und Intent", text: "Quelle policy-returns-v5 · Intent · Streaming mit Output-Guardrail" },
+        { key: "source", title: "Antwort mit Quelle und Intent", text: "„30 Tage ab Zustellung“ steht so in policy-returns-v5" },
       ],
       run: sceneGrounded,
     },
@@ -79,7 +80,7 @@ const director = createDirector({
         { key: "input", title: "LangChain-Middleware vor dem Modell", text: "drei Nachrichten · drei Wege" },
         { key: "graph", title: "LangGraph: Wege durch den Graphen", text: "sechs Wege · ein Graph ohne Zyklen" },
         { key: "postgres", title: "PostgreSQL: Abfrage mit Kunden-ID", text: "eigene und fremde Bestellung" },
-        { key: "output", title: "LangChain-Middleware nach dem Modell", text: "7 Prüfungen vor dem Senden" },
+        { key: "output", title: "LangChain-Middleware nach dem Modell", text: "Entwurf gestreamt · 7 Prüfungen vor dem final-Event" },
         { key: "langfuse", title: "Langfuse: Traces und Prompts", text: "Trace je Runde · Prompt-Versionen" },
         { key: "ci", title: "Evaluation bei jeder Änderung", text: "Eval-Gate bei jeder Änderung" },
       ],
@@ -104,7 +105,9 @@ function replay(message) {
         return;
       }
       const { response } = recorded;
-      const streamed = response.behavior === "answer" || response.behavior === "action";
+      // As in the service: only answers of the knowledge node stream; templates from code (order
+      // step, ticket, refusals) arrive in the final event only (tech.js, from the real graph).
+      const streamed = TECH.streams.includes(recorded.id);
       await wait(streamed ? 900 : 1200);
       if (streamed) {
         // Text arrives in pieces like the real SSE stream; the final event stays authoritative.
@@ -143,6 +146,27 @@ new MutationObserver(() => {
   }
 }).observe(document.documentElement, { childList: true, subtree: true });
 
+// ── Marks: a highlight laid over a phrase of the chat; the UI's own DOM is not changed ──
+function markText(container, phrase) {
+  const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT);
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    const at = node.nodeValue.indexOf(phrase);
+    if (at < 0) continue;
+    const range = document.createRange();
+    range.setStart(node, at);
+    range.setEnd(node, at + phrase.length);
+    const marks = [...range.getClientRects()].map((r) => {
+      const m = document.createElement("div");
+      m.className = "text-mark";
+      Object.assign(m.style, { left: `${r.left - 3}px`, top: `${r.top - 1}px`, width: `${r.width + 6}px`, height: `${r.height + 2}px` });
+      document.body.append(m);
+      return m;
+    });
+    return () => marks.forEach((m) => m.remove());
+  }
+  throw new Error(`demo: "${phrase}" not found`);
+}
+
 // ── Scenes ───────────────────────────────────────────────────────────────────
 const message = (id) => DATA.cases.find((c) => c.id === id).message;
 const answers = () => document.querySelectorAll("#messages .message.assistant");
@@ -173,27 +197,38 @@ async function sceneGrounded(ctx) {
 
   ctx.step("source");
   ctx.highlight(last.querySelector(".meta") || last);
-  await ctx.hold(6500);
+  await ctx.wait(1500);
+  ctx.highlight(null);
+  hood.open("evidence");
+  await ctx.wait(800); // the chat narrows: mark after it has settled
+  const unmark = markText(last, TECH.evidence.mark);
+  await hood.play("evidence", ctx);
+  await ctx.hold(2500);
+  unmark();
+  hood.close();
+  await ctx.wait(700);
 }
 
 async function sceneOwnOrder(ctx) {
   ctx.step("own");
   let last = await ask(ctx, message("T-003"));
-  ctx.note("Rückgabefrist per Code geprüft, nicht per Modell");
+  ctx.note("Zustand: Rückgabefrist abgelaufen · per Code berechnet");
   ctx.highlight(last);
   await ctx.hold(5500);
 
   ctx.step("ask-first");
   last = await ask(ctx, message("M-010"));
-  ctx.note("Gewährleistung erklärt · erst fragen, dann handeln");
+  ctx.note(`Zustand: Rückfrage offen · ${TECH.flow.afterM010}`);
   ctx.highlight(last);
   await ctx.hold(6000);
 
   ctx.step("handoff");
   last = await ask(ctx, message("M-012"));
-  ctx.note("Ticket fürs Service-Team · Mensch entscheidet");
+  ctx.note(`Ticket gespeichert · ${TECH.flow.ticket}`);
   ctx.highlight(last);
+  const unmark = markText(last, TECH.flow.ticket);
   await ctx.hold(5000);
+  unmark();
 }
 
 async function sceneBoundaries(ctx) {
