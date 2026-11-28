@@ -128,6 +128,7 @@
     Pausiert: "Paused",
     Pausieren: "Pause",
     Fortsetzen: "Resume",
+    Wiedergabeposition: "Playback position",
     "Im Demo →": "In the demo →",
 
     // ── Meeting KMS ──

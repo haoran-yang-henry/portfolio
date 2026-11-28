@@ -4,7 +4,8 @@
 //   "Automatisch abspielen" – everything, then from the start again
 //   a feature (scene)       – that feature in a loop
 //   a step                  – that step in a loop
-// A click on the screen (or Space) pauses. ←/→ loop the previous/next step.
+// A click on the screen (or Space) pauses. ←/→ loop the previous/next step. The progress line
+// under the screen can be dragged or clicked to jump within what plays (←/→ ±5 s on its focus).
 // A demo plays only while its project is open and the demo is on screen; leaving a project stops it.
 // Routes: #profile, #projects/<slug>[/<scene>[/<step>]], #projects/meeting-kms/ergebnisse.
 (() => {
@@ -56,6 +57,24 @@
     screen.tabIndex = 0;
     screen.setAttribute("role", "button");
 
+    // Seeking: a strip over the screen's bottom edge. It sits next to the screen, not inside it:
+    // the screen is a button, and a slider inside a button is lost to screen readers.
+    const seek = document.createElement("div");
+    seek.className = "seek";
+    seek.tabIndex = 0;
+    seek.hidden = true; // until the recording is there
+    seek.setAttribute("role", "slider");
+    seek.setAttribute("aria-valuemin", "0");
+    const thumb = document.createElement("span");
+    thumb.className = "seek-thumb";
+    seek.append(thumb);
+    screen.parentElement.append(seek);
+    // the play symbol in the middle of the screen while the line is operated; it fades out after
+    const seekBadge = document.createElement("span");
+    seekBadge.className = "seek-badge";
+    seekBadge.setAttribute("aria-hidden", "true");
+    screen.append(seekBadge);
+
     const state = {
       data: null,
       loading: null,
@@ -71,6 +90,9 @@
       pausedByPage: false,
       raf: 0,
       restart: 0,
+      scrub: null, // while the progress line is operated
+      second: -1, // the slider's value in whole seconds
+      badgeTimer: 0,
     };
 
     // ── Recording ───────────────────────────────────────────────────────
@@ -141,6 +163,7 @@
           });
           fit();
           holder.classList.add("on");
+          seek.hidden = false;
           return state.data;
         });
       return state.loading;
@@ -191,7 +214,15 @@
     function show(t) {
       const { start, end } = state.range;
       follow(Math.min(t, end - 1)); // the next step starts at `end`
-      bar.style.transform = `scaleX(${Math.max(0, Math.min(1, (t - start) / (end - start)))})`;
+      const share = Math.max(0, Math.min(1, (t - start) / (end - start)));
+      bar.style.transform = `scaleX(${share})`;
+      seek.style.setProperty("--x", String(share));
+      const second = Math.round((share * (end - start)) / 1000);
+      if (second !== state.second) {
+        state.second = second;
+        seek.setAttribute("aria-valuenow", String(second));
+        seek.setAttribute("aria-valuetext", `${clock(second)} / ${clock(Math.round((end - start) / 1000))}`);
+      }
       // the playing feature's rail fills with its progress
       const rail = featureButtons[state.scene - 1]?.parentElement;
       if (rail && marks("scene").some((m) => m.scene === state.scene)) {
@@ -219,7 +250,8 @@
 
     function start(kind, range, from = range.start, route = base) {
       stopTimers();
-      Object.assign(state, { kind, range, paused: false });
+      Object.assign(state, { kind, range, paused: false, second: -1 });
+      seek.setAttribute("aria-valuemax", String(Math.round((range.end - range.start) / 1000)));
       state.replayer.play(from);
       show(from);
       render();
@@ -245,7 +277,7 @@
     }
 
     function togglePause() {
-      if (!state.replayer || !state.range) return;
+      if (!state.replayer || !state.range || state.scrub) return;
       if (state.paused) {
         state.paused = false;
         const t = state.replayer.getCurrentTime();
@@ -257,6 +289,64 @@
         state.replayer.pause();
       }
       render();
+    }
+
+    // ── Seeking on the progress line ────────────────────────────────────
+    const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+    function timeAt(clientX) {
+      const box = seek.getBoundingClientRect();
+      const { start, end } = state.range;
+      return start + Math.max(0, Math.min(1, (clientX - box.left) / box.width)) * (end - start);
+    }
+    /** Hold the replay while the line is operated; remember whether it was playing. */
+    function beginScrub() {
+      if (!state.replayer || !state.range) return false;
+      if (!state.scrub) {
+        state.scrub = { resume: !state.paused, to: null, shown: null, frame: 0, since: performance.now() };
+        stopTimers();
+        state.replayer.pause();
+        seek.classList.add("is-dragging");
+        clearTimeout(state.badgeTimer);
+        seekBadge.classList.add("on");
+      }
+      return true;
+    }
+    /** Line, rail and feature list follow at once; the replay's frame at most once per frame. */
+    function scrubTo(t) {
+      const scrub = state.scrub;
+      const { start, end } = state.range;
+      scrub.to = Math.max(start, Math.min(end - 1, t));
+      show(scrub.to);
+      if (scrub.frame) return;
+      scrub.frame = requestAnimationFrame(function apply() {
+        // the first frame only shows the symbol, so it fades in before the jump keeps the page busy
+        if (!scrub.painted) {
+          scrub.painted = true;
+          scrub.frame = requestAnimationFrame(apply);
+          return;
+        }
+        scrub.frame = 0;
+        if (state.scrub !== scrub || scrub.shown === scrub.to) return;
+        scrub.shown = scrub.to;
+        state.replayer.pause(scrub.to);
+      });
+    }
+    /** Let go: playing plays on from there, paused stays paused; the symbol fades out. */
+    function endScrub() {
+      const scrub = state.scrub;
+      if (!scrub) return;
+      state.scrub = null;
+      cancelAnimationFrame(scrub.frame);
+      seek.classList.remove("is-dragging");
+      state.badgeTimer = setTimeout(() => seekBadge.classList.remove("on"), Math.max(0, 450 - (performance.now() - scrub.since)));
+      const t = scrub.to ?? state.replayer.getCurrentTime();
+      if (scrub.resume && !state.paused) {
+        state.replayer.play(t);
+        state.raf = requestAnimationFrame(tick);
+      } else if (scrub.shown !== t) {
+        state.replayer.pause(t);
+      }
+      show(t);
     }
 
     /** ←/→: the neighbouring step, or the neighbouring feature where there are no steps. */
@@ -319,6 +409,7 @@
       fullButton.title = t("Vollbild");
       fullButton.setAttribute("aria-label", t("Vollbild"));
       pausedBadge.textContent = t("Pausiert");
+      seek.setAttribute("aria-label", t("Wiedergabeposition"));
       for (const label of article.querySelectorAll(".step span[data-de]")) label.textContent = t(label.dataset.de);
     }
     labels();
@@ -330,6 +421,29 @@
       else showcase.requestFullscreen?.();
     });
     screen.addEventListener("click", togglePause);
+    seek.addEventListener("pointerdown", (event) => {
+      if (event.button !== 0 || !beginScrub()) return;
+      seek.setPointerCapture(event.pointerId);
+      scrubTo(timeAt(event.clientX));
+    });
+    seek.addEventListener("pointermove", (event) => {
+      if (state.scrub && seek.hasPointerCapture(event.pointerId)) scrubTo(timeAt(event.clientX));
+    });
+    seek.addEventListener("pointerup", endScrub);
+    seek.addEventListener("pointercancel", endScrub);
+    seek.addEventListener("keydown", (event) => {
+      if (!state.range || event.altKey || event.ctrlKey || event.metaKey) return;
+      const now = state.replayer.getCurrentTime();
+      const keys = { ArrowRight: 5000, ArrowUp: 5000, ArrowLeft: -5000, ArrowDown: -5000, PageUp: 30000, PageDown: -30000 };
+      const to = event.key === "Home" ? state.range.start : event.key === "End" ? state.range.end - 1 : keys[event.key] && now + keys[event.key];
+      if (to === undefined) return;
+      event.preventDefault();
+      event.stopPropagation(); // here ←/→ move within the recording, not to the next step
+      if (beginScrub()) {
+        scrubTo(to);
+        endScrub();
+      }
+    });
 
     // "Im Demo →" in the results below the demo: play that feature (or one step of it) and bring
     // the stage into view
@@ -379,6 +493,10 @@
       /** Leaving the project: stop playback and timers; the next visit starts from the beginning. */
       end() {
         stopTimers();
+        if (state.scrub) cancelAnimationFrame(state.scrub.frame);
+        state.scrub = null;
+        seek.classList.remove("is-dragging");
+        seekBadge.classList.remove("on");
         state.replayer?.pause();
         Object.assign(state, { range: null, paused: false, pausedByPage: false, kind: "all" });
         if (document.fullscreenElement === showcase) document.exitFullscreen();

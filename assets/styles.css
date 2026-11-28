@@ -335,7 +335,7 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
 .autoplay:hover, .autoplay[aria-pressed="true"] { color: var(--fg); }
 .autoplay svg { width: 11px; height: 11px; }
 
-.stage { margin: 0; width: min(100%, var(--stage-w)); }
+.stage { position: relative; margin: 0; width: min(100%, var(--stage-w)); }
 .screen {
   position: relative;
   aspect-ratio: 16 / 10;
@@ -352,9 +352,22 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
 .replay iframe { border: 0; pointer-events: none; }
 .screen { cursor: pointer; }
 .screen:focus-visible { border-radius: var(--radius); }
-.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: color-mix(in srgb, var(--fg) 8%, transparent); }
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: color-mix(in srgb, var(--fg) 8%, transparent); transition: height 0.15s ease; }
 .progress i { display: block; height: 100%; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
-.paused {
+/* Seeking: a strip over the screen's bottom edge (next to the screen, which is a button); on hover
+   or while dragged the line thickens and a handle marks where the replay is */
+.seek { position: absolute; left: 0; right: 0; bottom: -8px; height: 26px; cursor: pointer; touch-action: none; -webkit-user-select: none; user-select: none; }
+.seek:focus-visible { outline: none; }
+.seek-thumb { position: absolute; left: clamp(8px, calc(var(--x, 0) * 100%), calc(100% - 8px)); bottom: 4px; width: 12px; height: 12px; margin-left: -6px; border-radius: 50%; background: var(--accent); opacity: 0; transform: scale(0.4); transition: opacity 0.15s ease, transform 0.15s ease; pointer-events: none; }
+.seek:hover .seek-thumb, .seek:focus-visible .seek-thumb, .seek.is-dragging .seek-thumb { opacity: 1; transform: none; }
+.seek:focus-visible .seek-thumb { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+.stage:has(.seek:hover, .seek:focus-visible, .seek.is-dragging) .progress { height: 4px; background: color-mix(in srgb, var(--fg) 14%, transparent); }
+.is-paused .seek-thumb { background: var(--faint); }
+@media (pointer: coarse) {
+  .seek { bottom: -12px; height: 34px; }
+  .seek-thumb { bottom: 8px; }
+}
+.paused, .seek-badge {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -367,12 +380,15 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
   backdrop-filter: blur(6px);
   pointer-events: none;
   opacity: 0;
-  /* shows briefly, then gets out of the way of the content */
-  animation: paused-flash 1.3s ease forwards;
 }
-/* while paused: grey progress line, pause symbol instead of the loop symbol */
+/* shows briefly, then gets out of the way of the content */
+.paused { animation: paused-flash 1.3s ease forwards; }
+/* the same symbol while the progress line is operated, then it fades out */
+.seek-badge { transform: scale(0.9); transition: opacity 0.6s ease, transform 0.6s ease; }
+.seek-badge.on { opacity: 1; transform: none; transition-duration: 0.12s; }
+/* while paused: grey progress line */
 .screen.is-paused .progress i { background: var(--faint); }
-.paused::after {
+.paused::after, .seek-badge::after {
   content: "";
   position: absolute;
   left: 26px;
