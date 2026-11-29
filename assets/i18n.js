@@ -380,7 +380,6 @@
     "ohne Modell": "no model",
     "[Regel greift]": "[rule applies]",
     "[sonst]": "[otherwise]",
-    "Modellprüfung": "Model check",
     "Anliegen ‖ Angriff": "intent ‖ attack",
     "Ausfall": "outage",
     "Kontaktweg": "Contact details",

@@ -567,6 +567,8 @@ h1 { margin: 0; font-size: clamp(26px, 2.4vw, 34px); font-weight: 650; letter-sp
 /* Guardrail states in progress or cleared to continue */
 .uml-stm .uml-trigger { font-size: 13px; }
 .uml-state-name { font-size: 14px; font-weight: 600; fill: var(--fg); }
+/* «LLM» / «Embedding» above a state name: a model is called in this state */
+.uml-stereo { font-size: 11.5px; font-weight: 600; letter-spacing: 0.02em; fill: var(--accent); }
 .uml-state-wait { fill: color-mix(in srgb, var(--accent) 9%, var(--card)); stroke: var(--accent); stroke-width: 1.6; }
 .uml-state-name-wait { fill: var(--accent); }
 /* Phones: wrap the diagram tabs into two rows. */
